@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — FUELBITE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd71b4bc353d0693===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#101411',
+        'electric-lime': '#C7F36B',
+        'energy-orange': '#FF713C',
+        'warm-white': '#F5F2E9',
+        'electric-violet': '#8589FF',
+        'surface': '#101411',
+        'on-surface': '#F5F2E9',
+        'surface-container-low': '#181D19',
+        'surface-container': '#212622',
+        'surface-container-high': '#2D312E',
+        'on-surface-variant': '#C4C7C2',
+        'outline': '#8E928D',
+        'outline-variant': '#444844',
+        'primary': '#C7F36B',
+        'on-primary': '#141F00',
+        'secondary': '#FF713C',
+        'on-secondary': '#390C00',
+        'tertiary': '#8589FF',
+        'on-tertiary': '#06006C',
+        'light-surface': '#F5F2E9',
+        'on-light-surface': '#101411',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#C7F36B',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg': ['56px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@700;800;900&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary py-2 px-4 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">
+      YOUR FITNESS JOURNEY JUST GOT BETTER. DISCOVER FUELBITE.
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin h-16 md:h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <a href="../home/Homepage.html" class="flex items-center gap-2 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-display text-headline-md uppercase tracking-tight text-on-surface group-hover:text-primary transition-colors duration-state-change">FUELBITE</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+        <a href="../home/Homepage.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Home</a>
+        <a href="../shop/Shop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Shop</a>
+        <a href="../shop/Shop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Protein Snacks</a>
+        <a href="../shop/Shop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Supplements</a>
+        <a href="../stack/BuildYourStack.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Build Your Stack</a>
+        <a href="../about/AboutUs.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-2 md:gap-3">
+        <button id="auth-modal-open" type="button" class="hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-mono text-label-sm uppercase transition-colors">
+          Login / Sign Up
+        </button>
+        <a href="#top" aria-label="Account" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-primary text-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </a>
+        <a href="../checkout/CartAndCheckout.html" aria-label="Shopping Bag" class="inline-flex items-center gap-2 h-10 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface-container-low border-t border-outline-variant px-4 py-4">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+        <a href="../home/Homepage.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Home</a>
+        <a href="../shop/Shop.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Shop</a>
+        <a href="../stack/BuildYourStack.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Build Your Stack</a>
+        <a href="../about/AboutUs.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="min-h-screen py-10 md:py-12">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT: Account Sidebar -->
+      <aside class="lg:col-span-3 bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-6">
+        <div class="flex items-center gap-3 border-b border-outline-variant pb-4">
+          <div class="w-12 h-12 rounded bg-primary text-on-primary flex items-center justify-center font-display text-headline-md uppercase">RK</div>
+          <div>
+            <h1 class="font-title text-title-md text-on-surface">Rohan Kulkarni</h1>
+            <p class="font-mono text-label-sm text-primary uppercase">FUEL CLUB • MEMBER</p>
+          </div>
+        </div>
+
+        <nav aria-label="Account Sections" class="flex flex-col gap-1.5">
+          <button type="button" onclick="switchTab(&#39;orders&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+            <span>Orders &amp; Tracking</span>
+          </button>
+          <button type="button" onclick="switchTab(&#39;profile&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span>Profile</span>
+          </button>
+          <button type="button" onclick="switchTab(&#39;addresses&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+            <span>Saved Addresses</span>
+          </button>
+          <button type="button" onclick="switchTab(&#39;wishlist&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+            <span>Wishlist</span>
+          </button>
+          <button type="button" onclick="switchTab(&#39;settings&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Account Settings</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- RIGHT: Active Panel -->
+      <div class="lg:col-span-9 flex flex-col gap-6">
+
+        <!-- TAB 1: Orders & Live Tracking -->
+        <section id="panel-orders" class="acct-panel flex flex-col gap-6">
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-outline-variant pb-4">
+              <div>
+                <span class="font-mono text-label-sm text-primary uppercase">ACTIVE ORDER • #FB-2026-8419</span>
+                <h2 class="font-headline text-headline-md uppercase text-on-surface mt-1">In Transit to Bengaluru</h2>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹3,248 • Paid via UPI</span>
+            </div>
+
+            <!-- 4-Step Tracking Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="p-3 rounded bg-surface border border-primary">
+                <p class="font-mono text-label-sm text-primary uppercase">01 • CONFIRMED</p>
+                <p class="font-body text-body-sm text-on-surface mt-1">Dec 1, 10:15 AM</p>
+              </div>
+              <div class="p-3 rounded bg-surface border border-primary">
+                <p class="font-mono text-label-sm text-primary uppercase">02 • PACKED</p>
+                <p class="font-body text-body-sm text-on-surface mt-1">Bengaluru Hub</p>
+              </div>
+              <div class="p-3 rounded bg-surface border border-secondary">
+                <p class="font-mono text-label-sm text-secondary uppercase">03 • IN TRANSIT</p>
+                <p class="font-body text-body-sm text-on-surface mt-1">Arriving Tomorrow</p>
+              </div>
+              <div class="p-3 rounded bg-surface border border-outline-variant">
+                <p class="font-mono text-label-sm text-on-surface-variant uppercase">04 • DELIVERED</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Pending</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h3 class="font-headline text-headline-sm uppercase text-on-surface">Past Orders</h3>
+            <div class="bg-surface border border-outline-variant rounded p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="font-mono text-label-sm text-on-surface-variant uppercase">#FB-2026-7902 • Delivered Nov 14</p>
+                <p class="font-title text-title-md text-on-surface mt-1">Everyday Stack (Whey 1kg + PB Brownies + Peanut Butter)</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-mono-md text-primary tabular-nums">₹3,299</span>
+                <a href="../shop/Shop.html" class="border border-outline-variant hover:border-primary text-on-surface font-label text-label-md uppercase px-4 py-2 rounded transition-colors">Reorder</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Profile -->
+        <section id="panel-profile" class="acct-panel hidden bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-6">
+          <h2 class="font-headline text-headline-md uppercase text-on-surface border-b border-outline-variant pb-3">Profile Details</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Full Name</span>
+              <input type="text" value="Rohan Kulkarni" class="bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Mobile Number</span>
+              <input type="tel" value="+91 98765 43210" class="bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-md uppercase text-on-surface-variant">Email</span>
+              <input type="email" value="rohan@fuelbite.in" class="bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+          </div>
+          <div>
+            <button type="button" class="bg-primary text-on-primary font-label text-label-md uppercase px-6 py-2.5 rounded">Save Changes</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: Saved Addresses -->
+        <section id="panel-addresses" class="acct-panel hidden bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md uppercase text-on-surface border-b border-outline-variant pb-3">Saved Addresses</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-surface border border-primary rounded p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-label-sm text-primary uppercase">DEFAULT • HOME</span>
+              </div>
+              <p class="font-title text-title-md text-on-surface">Rohan Kulkarni</p>
+              <p class="font-body text-body-sm text-on-surface-variant">402, Indiranagar 12th Main, HAL 2nd Stage, Bengaluru, Karnataka — 560038</p>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded p-4 flex flex-col gap-2">
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase">HOSTEL / CAMPUS</span>
+              <p class="font-title text-title-md text-on-surface">Rohan Kulkarni</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Block B-204, Viman Nagar, Pune, Maharashtra — 411014</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Wishlist -->
+        <section id="panel-wishlist" class="acct-panel hidden bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md uppercase text-on-surface border-b border-outline-variant pb-3">Saved Wishlist</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-surface border border-outline-variant rounded p-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvHntG35uVBDDK8fARqkKk3dHLabCSlR1Jrs5VnMSOH4XLTpvm6wRSPOpDiF_sM22X_4DhX34iVov0szEQglTNNeWb2mKifAOpb6cwkhVPn1gKGQ8wb2NXFc1-N0HiSNJZ-8AMRg6hnRMCYL9GvkfvKNflZU4PsCpUHufG4VIHRnrCEWoWeAgIFLeOeX9NDfnJ2aZcfAyheRnlZbKZxy7tKc1DDveYj9yMGRXkPiuMZ9lVzlB3KFhPHfXD1fVwbw" alt="Peanut Butter Protein Brownie" class="w-16 h-16 rounded object-cover" data-stitch-original-src="75251571e69adc98===../../images/bestseller_pb_brownie.jpg">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">PB Protein Brownie</p>
+                  <p class="font-mono text-label-sm text-primary">₹699 • Box of 6</p>
+                </div>
+              </div>
+              <a href="../shop/Shop.html" class="bg-primary text-on-primary font-label text-label-md uppercase px-3 py-2 rounded">Shop</a>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded p-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrANwZQ1pOBMWbJ_pTCnK5SEjY8EMObFqImtW5uzORY5obzt4kaG3cj7-rBFLCTTTfVKMZbSjAguFlfcsVBa6HISvZxDQSH3pHxeN515oiZ5Qw9ZpW7WVZXbPbm0oJu7_TMpHicIY3JXDo9biTGtDLjxE2x-Ove_UaMaahMVShLJ6OdRWqRgOJQzvUoGXYk68UXNuHcHh82goIiH6MPJtarKW-3N5mxIZQIqdtAHkoqy4akLhs_Y6JjpLDmbA48" alt="Classic Creatine Monohydrate" class="w-16 h-16 rounded object-cover" data-stitch-original-src="486f6d24c6af769c===../../images/bestseller_creatine.jpg">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Classic Creatine</p>
+                  <p class="font-mono text-label-sm text-tertiary">₹899 • 250g</p>
+                </div>
+              </div>
+              <a href="../shop/Shop.html" class="bg-primary text-on-primary font-label text-label-md uppercase px-3 py-2 rounded">Shop</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: Settings -->
+        <section id="panel-settings" class="acct-panel hidden bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md uppercase text-on-surface border-b border-outline-variant pb-3">Account Settings</h2>
+          <label class="flex items-center justify-between p-3 bg-surface border border-outline-variant rounded cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">WhatsApp Order &amp; Drop Alerts</span>
+            <input type="checkbox" checked class="rounded-sm bg-surface border-outline-variant text-primary focus:ring-primary">
+          </label>
+          <label class="flex items-center justify-between p-3 bg-surface border border-outline-variant rounded cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Monthly Stack Restock Reminders</span>
+            <input type="checkbox" checked class="rounded-sm bg-surface border-outline-variant text-primary focus:ring-primary">
+          </label>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Login / Sign Up Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-surface/90 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h2 id="auth-title" class="font-headline text-headline-md uppercase text-on-surface">Welcome Back</h2>
+        <button id="auth-modal-close" type="button" aria-label="Close modal" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="setAuthMode(&#39;login&#39;)" id="btn-mode-login" class="flex-1 py-2 rounded bg-primary text-on-primary font-label text-label-md uppercase">Login</button>
+        <button type="button" onclick="setAuthMode(&#39;signup&#39;)" id="btn-mode-signup" class="flex-1 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase">Sign Up</button>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;auth-modal&#39;).classList.add(&#39;hidden&#39;);" class="flex flex-col gap-3">
+        <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        <input type="email" required placeholder="Email address" class="w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        <input type="password" required placeholder="Password" class="w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        <button type="submit" id="auth-submit" class="w-full bg-primary text-on-primary font-label text-label-lg uppercase py-3 rounded mt-1">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="bg-surface text-on-surface pt-16 pb-10 border-t border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin flex flex-col gap-12">
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-8">
+        <div class="col-span-2 flex flex-col gap-4">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-display text-headline-md uppercase">FUELBITE</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+            Real nutrition. Bold flavours. Made for your grind across India.
+          </p>
+          <p class="font-mono text-label-sm text-on-surface-variant">hello@fuelbite.in • +91 80 4123 9800</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Shop</h3>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">All Products</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Protein Snacks</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Supplements</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Performance Nutrition</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Healthy Essentials</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Company</h3>
+          <a href="../about/AboutUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">About Us</a>
+          <a href="../about/AboutUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Brand Story</a>
+          <a href="../about/AboutUs.html#contact" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Contact</a>
+          <a href="../about/AboutUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Careers</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Customer Support</h3>
+          <a href="../home/Homepage.html#macro-explorer" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">FAQs</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Shipping</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Returns</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Track Order</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Legal</h3>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Privacy Policy</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Terms and Conditions</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Disclaimer</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 FUELBITE Nutrition Pvt. Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">UPI</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">RUPAY</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">VISA</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">MASTERCARD</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.acct-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + id).classList.remove('hidden');
+      document.querySelectorAll('.acct-tab').forEach(t => {
+        t.className = 'acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5';
+      });
+      btn.className = 'acct-tab text-left px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md uppercase tracking-wider flex items-center gap-2.5';
+    }
+
+    function setAuthMode(mode) {
+      const isSignup = mode === 'signup';
+      document.getElementById('auth-title').textContent = isSignup ? 'Join FUELBITE' : 'Welcome Back';
+      document.getElementById('auth-submit').textContent = isSignup ? 'Create Account' : 'Sign In';
+      document.getElementById('auth-name').classList.toggle('hidden', !isSignup);
+      document.getElementById('btn-mode-login').className = isSignup ? 'flex-1 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase' : 'flex-1 py-2 rounded bg-primary text-on-primary font-label text-label-md uppercase';
+      document.getElementById('btn-mode-signup').className = isSignup ? 'flex-1 py-2 rounded bg-primary text-on-primary font-label text-label-md uppercase' : 'flex-1 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase';
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.getElementById('auth-modal-open').addEventListener('click', () => {
+      document.getElementById('auth-modal').classList.remove('hidden');
+    });
+    document.getElementById('auth-modal-close').addEventListener('click', () => {
+      document.getElementById('auth-modal').classList.add('hidden');
+    });
+  </script>
+
+
+
+</body></html>

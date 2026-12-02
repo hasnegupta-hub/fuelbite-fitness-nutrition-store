@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — FUELBITE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd71b4bc353d0693===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#101411',
+        'electric-lime': '#C7F36B',
+        'energy-orange': '#FF713C',
+        'warm-white': '#F5F2E9',
+        'electric-violet': '#8589FF',
+        'surface': '#101411',
+        'on-surface': '#F5F2E9',
+        'surface-container-low': '#181D19',
+        'surface-container': '#212622',
+        'surface-container-high': '#2D312E',
+        'on-surface-variant': '#C4C7C2',
+        'outline': '#8E928D',
+        'outline-variant': '#444844',
+        'primary': '#C7F36B',
+        'on-primary': '#141F00',
+        'secondary': '#FF713C',
+        'on-secondary': '#390C00',
+        'tertiary': '#8589FF',
+        'on-tertiary': '#06006C',
+        'light-surface': '#F5F2E9',
+        'on-light-surface': '#101411',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#C7F36B',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg': ['56px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@700;800;900&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary py-2 px-4 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">
+      YOUR FITNESS JOURNEY JUST GOT BETTER. DISCOVER FUELBITE.
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin h-16 md:h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <a href="../home/Homepage.html" class="flex items-center gap-2 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-display text-headline-md uppercase tracking-tight text-on-surface group-hover:text-primary transition-colors duration-state-change">FUELBITE</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+        <a href="../home/Homepage.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Home</a>
+        <a href="../shop/Shop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Shop</a>
+        <a href="../shop/Shop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Protein Snacks</a>
+        <a href="../shop/Shop.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Supplements</a>
+        <a href="../stack/BuildYourStack.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Build Your Stack</a>
+        <a href="#top" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary border-b-2 border-primary pb-1">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-2 md:gap-3">
+        <a href="../shop/Shop.html" aria-label="Search products" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        </a>
+        <a href="../account/Account.html" aria-label="Account" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </a>
+        <a href="../checkout/CartAndCheckout.html" aria-label="Shopping Bag" class="inline-flex items-center gap-2 h-10 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface-container-low border-t border-outline-variant px-4 py-4">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+        <a href="../home/Homepage.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Home</a>
+        <a href="../shop/Shop.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Shop</a>
+        <a href="../stack/BuildYourStack.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Build Your Stack</a>
+        <a href="#top" class="font-label text-label-md uppercase tracking-wider text-primary py-1">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="min-h-screen">
+    <!-- Editorial Hero -->
+    <section class="bg-surface py-14 md:py-20 border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <span class="font-mono text-label-sm text-primary uppercase tracking-wider">OUR MANIFESTO • BENGALURU, INDIA</span>
+          <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-on-surface text-balance">
+            GOOD NUTRITION. BOLD ENERGY. <span class="text-primary">ZERO BORING.</span>
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            We started FUELBITE because Indian fitness culture outgrew chalky, clinical supplement tubs and sugar-loaded snack bars. You deserve clean macros that actually taste like something you look forward to.
+          </p>
+        </div>
+        <div class="lg:col-span-6 rounded-md overflow-hidden border border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCY3uoJERHO6-sYBOTl1YyfmMnbDLQw9u_eprjTxpnAFhQfYZx-G7rEhgOlaTeKwOCaOElbPCu7mq2BOIEwHSjnhgMLI3gQJCN-25XHCgoAz71veoU_PRlkkVZoOrwFdk2vnzBHNxSUjlP5bXbvvmXYHuICsbygs5tkaM8UlKffcXPcHrdX0gjHk5_hc7g-_KUc7ZWOW4ju7t395pZYZiVyfcY3hmJDeE9KNNJmQQk9ooD1C_yRieFq1ldWmLAdhw" alt="Young Indian athletes training together" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="8a81e853801ba0ab===../../images/brand_story_lifestyle.jpg">
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Mission & Values (Warm White Contrast Section) -->
+    <section class="bg-light-surface text-on-light-surface py-16 md:py-section border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin flex flex-col gap-10">
+        <div class="max-w-2xl">
+          <p class="font-mono text-label-sm uppercase tracking-wider mb-2">WHAT WE STAND FOR</p>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase">MISSION &amp; PHILOSOPHY</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="bg-surface text-on-surface p-6 rounded-md border border-outline-variant flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-primary uppercase">01 / FLAVOUR</span>
+            <h3 class="font-headline text-headline-sm uppercase">Craving-Worthy</h3>
+            <p class="font-body text-body-md text-on-surface-variant">If it tastes like cardboard, you won&#39;t stick to it. Every formula starts with taste.</p>
+          </article>
+          <article class="bg-surface text-on-surface p-6 rounded-md border border-outline-variant flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-secondary uppercase">02 / HONESTY</span>
+            <h3 class="font-headline text-headline-sm uppercase">Full Transparency</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Zero amino spiking, zero hidden sugars, and public lab-test reports on every batch.</p>
+          </article>
+          <article class="bg-surface text-on-surface p-6 rounded-md border border-outline-variant flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-tertiary uppercase">03 / CULTURE</span>
+            <h3 class="font-headline text-headline-sm uppercase">Built for India</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Formulated for Indian palates, humid climates, and everyday campus or work schedules.</p>
+          </article>
+          <article class="bg-surface text-on-surface p-6 rounded-md border border-outline-variant flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-primary uppercase">04 / ACCESS</span>
+            <h3 class="font-headline text-headline-sm uppercase">Fair ₹ Pricing</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Direct-to-consumer pricing without middleman markups, so daily protein stays accessible.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & HQ -->
+    <section id="contact" class="bg-surface py-16 md:py-section border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="font-mono text-label-sm text-secondary uppercase tracking-wider">CONNECT WITH US</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface">DROP BY OR SAY HELLO.</h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Got a question about macros, bulk campus orders, or collaborations? Our Bengaluru team replies within 4 hours.
+          </p>
+          <div class="flex flex-col gap-2 pt-2 font-mono text-mono-md text-on-surface">
+            <p>Email: <span class="text-primary">hello@fuelbite.in</span></p>
+            <p>Phone: <span class="text-primary">+91 80 4123 9800</span></p>
+            <p>HQ: Indiranagar 100ft Road, Bengaluru 560038</p>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded-md overflow-hidden border border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSM1S6xqW-rUki_OW9MFT0__CyUOY-s6PQZ_Ma_bFjXK1h2Nx5Y49lZZGevv0xuwJinHVsik7_GuxDHAJ07spzwdHtvyqFpoiMUDRnAAPja7uLBJxKkbNeeCP8vHneAdRD2qRAI-M-N9k9Kj0nhpqfCoiJVkV5LMSajyzKbNVkqA3eZNm-tK4Wbc4pdPbwMOtAVlv2MvrZUCy8yUC5ryutRMFQ3FENb6a9FpdKTjZDH4uEaLuRqrcjNEiNW_Or" alt="FUELBITE product lineup" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="256ab17b736be2c5===../../images/hero_fuelbite_lineup.jpg">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="bg-surface text-on-surface pt-16 pb-10">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin flex flex-col gap-12">
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-8">
+        <div class="col-span-2 flex flex-col gap-4">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-display text-headline-md uppercase">FUELBITE</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+            Real nutrition. Bold flavours. Made for your grind across India.
+          </p>
+          <p class="font-mono text-label-sm text-on-surface-variant">hello@fuelbite.in • +91 80 4123 9800</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Shop</h3>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">All Products</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Protein Snacks</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Supplements</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Performance Nutrition</a>
+          <a href="../shop/Shop.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Healthy Essentials</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Company</h3>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">About Us</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Brand Story</a>
+          <a href="#contact" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Contact</a>
+          <a href="#contact" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Careers</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Customer Support</h3>
+          <a href="../home/Homepage.html#macro-explorer" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">FAQs</a>
+          <a href="../account/Account.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Shipping</a>
+          <a href="../account/Account.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Returns</a>
+          <a href="../account/Account.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Track Order</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Legal</h3>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Privacy Policy</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Terms and Conditions</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Disclaimer</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 FUELBITE Nutrition Pvt. Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">UPI</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">RUPAY</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">VISA</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">MASTERCARD</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+
+
+
+</body></html>

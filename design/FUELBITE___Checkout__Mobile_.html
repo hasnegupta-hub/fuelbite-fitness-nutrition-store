@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Mobile — FUELBITE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd71b4bc353d0693===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#101411',
+        'electric-lime': '#C7F36B',
+        'energy-orange': '#FF713C',
+        'warm-white': '#F5F2E9',
+        'electric-violet': '#8589FF',
+        'surface': '#101411',
+        'on-surface': '#F5F2E9',
+        'surface-container-low': '#181D19',
+        'surface-container': '#212622',
+        'surface-container-high': '#2D312E',
+        'on-surface-variant': '#C4C7C2',
+        'outline': '#8E928D',
+        'outline-variant': '#444844',
+        'primary': '#C7F36B',
+        'on-primary': '#141F00',
+        'secondary': '#FF713C',
+        'on-secondary': '#390C00',
+        'tertiary': '#8589FF',
+        'on-tertiary': '#06006C',
+        'light-surface': '#F5F2E9',
+        'on-light-surface': '#101411',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#C7F36B',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg': ['56px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@700;800;900&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Focused Mobile Checkout Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="px-4 h-14 flex items-center justify-between">
+      <a href="../shop-mobile/ShopMobile.html" aria-label="Back to Shop" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-display text-headline-sm uppercase text-on-surface">CHECKOUT</span>
+      <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">lock</span>
+    </div>
+  </header>
+
+  <main class="min-h-screen px-4 py-6 flex flex-col gap-6 pb-28">
+    <!-- Order Summary Card -->
+    <section class="bg-surface-container-low border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+        <h1 class="font-headline text-headline-sm uppercase text-on-surface">Your Bag (2 Items)</h1>
+        <span class="font-mono text-mono-md text-primary tabular-nums">₹3,248</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkdCNF7HDaD4ANPmFx1HZxUzvw1Q58Rn6nFqHRNUa-MZ4axjM9yzQg1GUIeIcyfUjARDOnRyvKy4bLg6NeneYOiD47NFaF-7R-vNgBbcofGUFa9k1Hs6RbHRyM_uXcuUh1lCOYg2ycxhu93UKvqk3xJF12BcKfTc7sx4TX-FhPidEU8_wZxSlfz1oDtnDTW8cdTAdpTYbtBrbWxQqGz4ZVuIjl_ulAHMH5_JJ6tpUBo5atoix_56ts60PBnISE" alt="Rich Chocolate Whey" class="w-12 h-12 rounded object-cover" data-stitch-original-src="b6ee9c99d065a289===../../images/bestseller_whey_choc.jpg">
+        <div class="flex-1 min-w-0">
+          <p class="font-title text-body-md font-semibold text-on-surface truncate">Rich Chocolate Whey (1 kg)</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Double Dutch Cocoa × 1</p>
+        </div>
+        <span class="font-mono text-label-md tabular-nums">₹2,499</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBM4VaybylcCMM2IaoDt4IXAI0yDXFqqHvD8V4KKXnrhTF_yGUPl7-naVl9yM1omRvk3BERkCjqNVjePlWD7dKKg-zDXJ8AGsI73MjVv9seRAsyRpcR_XbRbx14sQ4xR6FZ65DBWSRXG6ffDQQPHcDfs86FoUWqF5N-WI9tAjG8ev3EpEAPal8hCrW2DuQ2Uk1myiEZkwNfpMHClREPPcKz-RZ1mH7gXwTOg5HT1IcRdLct7FvwhC__CVZ1fsF" alt="Choco Crunch Bar" class="w-12 h-12 rounded object-cover" data-stitch-original-src="1e85e0e1dc6f19ee===../../images/bestseller_choco_bar.jpg">
+        <div class="flex-1 min-w-0">
+          <p class="font-title text-body-md font-semibold text-on-surface truncate">Choco Crunch Bar (Box of 6)</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Belgian Dark Cocoa × 1</p>
+        </div>
+        <span class="font-mono text-label-md tabular-nums">₹749</span>
+      </div>
+    </section>
+
+    <!-- Delivery Form -->
+    <form id="mob-checkout" onsubmit="event.preventDefault(); document.getElementById(&#39;mob-confirm&#39;).classList.remove(&#39;hidden&#39;);" class="flex flex-col gap-4">
+      <h2 class="font-headline text-headline-sm uppercase text-on-surface">Delivery Address</h2>
+      <input type="text" required placeholder="Full Name" class="w-full bg-surface-container-low border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      <input type="tel" required placeholder="10-Digit Mobile Number" inputmode="numeric" class="w-full bg-surface-container-low border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      <input type="text" required placeholder="House / Street Address" class="w-full bg-surface-container-low border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      <div class="grid grid-cols-2 gap-3">
+        <input type="text" required placeholder="City" class="w-full bg-surface-container-low border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        <input type="text" required placeholder="PIN Code" inputmode="numeric" class="w-full bg-surface-container-low border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      </div>
+
+      <h2 class="font-headline text-headline-sm uppercase text-on-surface pt-2">Payment Method</h2>
+      <div class="flex flex-col gap-2.5">
+        <label class="flex items-center gap-3 p-3.5 rounded bg-surface-container-low border border-primary">
+          <input type="radio" name="pay" checked class="text-primary focus:ring-primary">
+          <span class="font-title text-body-md font-semibold text-on-surface">UPI (GPay / PhonePe / Paytm)</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded bg-surface-container-low border border-outline-variant">
+          <input type="radio" name="pay" class="text-primary focus:ring-primary">
+          <span class="font-title text-body-md font-semibold text-on-surface">Credit / Debit Card</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded bg-surface-container-low border border-outline-variant">
+          <input type="radio" name="pay" class="text-primary focus:ring-primary">
+          <span class="font-title text-body-md font-semibold text-on-surface">Cash on Delivery (COD)</span>
+        </label>
+      </div>
+
+      <p id="mob-confirm" class="hidden p-3.5 rounded bg-surface-container-low border border-primary font-mono text-label-sm text-primary uppercase">
+        Order #FB-2026-8420 placed!
+      </p>
+
+      <div class="fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant p-4 z-40">
+        <button type="submit" class="w-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider py-3.5 rounded">
+          Place Order • ₹3,248
+        </button>
+      </div>
+    </form>
+  </main>
+
+
+
+</body></html>

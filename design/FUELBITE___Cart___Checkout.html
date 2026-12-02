@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart &amp; Checkout — FUELBITE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd71b4bc353d0693===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#101411',
+        'electric-lime': '#C7F36B',
+        'energy-orange': '#FF713C',
+        'warm-white': '#F5F2E9',
+        'electric-violet': '#8589FF',
+        'surface': '#101411',
+        'on-surface': '#F5F2E9',
+        'surface-container-low': '#181D19',
+        'surface-container': '#212622',
+        'surface-container-high': '#2D312E',
+        'on-surface-variant': '#C4C7C2',
+        'outline': '#8E928D',
+        'outline-variant': '#444844',
+        'primary': '#C7F36B',
+        'on-primary': '#141F00',
+        'secondary': '#FF713C',
+        'on-secondary': '#390C00',
+        'tertiary': '#8589FF',
+        'on-tertiary': '#06006C',
+        'light-surface': '#F5F2E9',
+        'on-light-surface': '#101411',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#C7F36B',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg': ['56px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@700;800;900&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary py-2 px-4 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">
+      FREE EXPRESS SHIPPING ON ORDERS ABOVE ₹999 • CODE: FUEL15 FOR 15% OFF
+    </p>
+  </div>
+
+  <!-- Focused Checkout Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin h-16 md:h-20 flex items-center justify-between gap-4">
+      <a href="../shop/Shop.html" class="inline-flex items-center gap-2 font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Shop</span>
+      </a>
+
+      <a href="../home/Homepage.html" class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+        </span>
+        <span class="font-display text-headline-md uppercase tracking-tight text-on-surface">FUELBITE</span>
+      </a>
+
+      <div class="flex items-center gap-1.5 font-mono text-label-sm text-primary uppercase">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+        <span class="hidden sm:inline">256-Bit Secure Checkout</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-screen py-10 md:py-12">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT: Shopping Bag + Indian Delivery Form + Payment Choices -->
+      <div class="lg:col-span-7 flex flex-col gap-8">
+
+        <!-- 1. Shopping Bag Items -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h1 class="font-headline text-headline-md uppercase text-on-surface">1. Your Fuel Bag</h1>
+            <span id="bag-count-label" class="font-mono text-label-sm text-primary uppercase tabular-nums">2 ITEMS</span>
+          </div>
+
+          <div id="bag-items" class="flex flex-col gap-4">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div id="empty-bag" class="hidden py-8 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-[36px] text-outline" aria-hidden="true">shopping_bag</span>
+            <p class="font-body text-body-md text-on-surface-variant">Your Fuel Bag is empty.</p>
+            <a href="../shop/Shop.html" class="bg-primary text-on-primary font-label text-label-md uppercase px-5 py-2.5 rounded">Browse Products</a>
+          </div>
+        </section>
+
+        <!-- 2. Indian Delivery Address Form -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <h2 class="font-headline text-headline-md uppercase text-on-surface border-b border-outline-variant pb-3">2. Delivery Details (India)</h2>
+
+          <form id="checkout-form" onsubmit="handleCheckout(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Full Name</span>
+              <input type="text" required placeholder="Rohan Kulkarni" class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Mobile Number</span>
+              <input type="tel" required pattern="[0-9]{10}" placeholder="9876543210" inputmode="numeric" class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Email Address</span>
+              <input type="email" required placeholder="rohan@fuelbite.in" inputmode="email" class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface">House / Flat &amp; Street Address</span>
+              <input type="text" required placeholder="402, Indiranagar 12th Main, HAL 2nd Stage" class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface">City</span>
+              <input type="text" required placeholder="Bengaluru" class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface">State</span>
+              <select required class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option value="KA">Karnataka</option>
+                <option value="MH">Maharashtra</option>
+                <option value="DL">Delhi NCR</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="TS">Telangana</option>
+                <option value="KL">Kerala</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5 sm:col-span-2">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface">PIN Code</span>
+              <input type="text" required pattern="[0-9]{6}" placeholder="560038" inputmode="numeric" class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+
+            <!-- 3. Payment Choices -->
+            <div class="sm:col-span-2 pt-4 border-t border-outline-variant flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md uppercase text-on-surface">3. Payment Method</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3.5 rounded bg-surface border border-primary cursor-pointer">
+                  <input type="radio" name="payment" value="upi" checked class="text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">UPI (GPay / PhonePe)</p>
+                    <p class="font-body text-body-sm text-primary">Instant • Zero extra fee</p>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-3.5 rounded bg-surface border border-outline-variant hover:border-primary cursor-pointer">
+                  <input type="radio" name="payment" value="card" class="text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Credit / Debit Card</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Visa, Mastercard, RuPay</p>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-3.5 rounded bg-surface border border-outline-variant hover:border-primary cursor-pointer">
+                  <input type="radio" name="payment" value="netbanking" class="text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Net Banking</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">HDFC, ICICI, SBI, Axis</p>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-3.5 rounded bg-surface border border-outline-variant hover:border-primary cursor-pointer">
+                  <input type="radio" name="payment" value="cod" class="text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Cash on Delivery</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Pay at doorstep</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+              <button type="submit" class="w-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider py-4 rounded hover:bg-warm-white hover:text-midnight transition-colors">
+                Place Order
+              </button>
+              <p id="order-confirmation" class="hidden mt-3 p-4 rounded bg-surface border border-primary font-mono text-label-sm text-primary uppercase">
+                Order #FB-2026-8419 confirmed! Dispatching within 24 hours.
+              </p>
+            </div>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- RIGHT: Order Summary & Discount Coupon -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-6">
+        <h2 class="font-headline text-headline-md uppercase text-on-surface border-b border-outline-variant pb-3">Order Summary</h2>
+
+        <!-- Coupon Entry -->
+        <div class="flex flex-col gap-2">
+          <label for="coupon-input" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Discount Code</label>
+          <div class="flex gap-2">
+            <input id="coupon-input" type="text" placeholder="Enter FUEL15" class="flex-1 bg-surface border border-outline-variant rounded px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-outline uppercase focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            <button type="button" onclick="applyCoupon()" class="bg-surface border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md uppercase px-4 py-2.5 rounded transition-colors">
+              Apply
+            </button>
+          </div>
+          <p id="coupon-feedback" class="hidden font-mono text-label-sm uppercase"></p>
+        </div>
+
+        <div class="flex flex-col gap-3 border-t border-outline-variant pt-4">
+          <div class="flex justify-between font-body text-body-md text-on-surface-variant">
+            <span>Subtotal</span>
+            <span id="summary-subtotal" class="font-mono tabular-nums text-on-surface">₹3,248</span>
+          </div>
+          <div class="flex justify-between font-body text-body-md text-on-surface-variant">
+            <span>Delivery Charges</span>
+            <span id="summary-delivery" class="font-mono tabular-nums text-primary">FREE</span>
+          </div>
+          <div class="flex justify-between font-body text-body-md text-secondary">
+            <span>Discount</span>
+            <span id="summary-discount" class="font-mono tabular-nums">₹0</span>
+          </div>
+          <div class="flex justify-between items-center pt-3 border-t border-outline-variant">
+            <span class="font-label text-label-lg uppercase text-on-surface">Final Total</span>
+            <span id="summary-total" class="font-display text-headline-lg text-primary tabular-nums">₹3,248</span>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded p-4 flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-sm text-on-surface-variant">100% Authentic Batch-Tested Nutrition • Easy 7-Day Returns across India.</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script data-stitch-original-script="b6ee9c99d065a289===../../images/bestseller_whey_choc.jpg|||1e85e0e1dc6f19ee===../../images/bestseller_choco_bar.jpg">
+    const bag = [
+      { id: 1, name: 'Rich Chocolate Whey Protein', flavour: 'Double Dutch Cocoa • 1 kg', price: 2499, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkdCNF7HDaD4ANPmFx1HZxUzvw1Q58Rn6nFqHRNUa-MZ4axjM9yzQg1GUIeIcyfUjARDOnRyvKy4bLg6NeneYOiD47NFaF-7R-vNgBbcofGUFa9k1Hs6RbHRyM_uXcuUh1lCOYg2ycxhu93UKvqk3xJF12BcKfTc7sx4TX-FhPidEU8_wZxSlfz1oDtnDTW8cdTAdpTYbtBrbWxQqGz4ZVuIjl_ulAHMH5_JJ6tpUBo5atoix_56ts60PBnISE' },
+      { id: 2, name: 'Choco Crunch Protein Bar', flavour: 'Belgian Dark Cocoa • Box of 6', price: 749, qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBM4VaybylcCMM2IaoDt4IXAI0yDXFqqHvD8V4KKXnrhTF_yGUPl7-naVl9yM1omRvk3BERkCjqNVjePlWD7dKKg-zDXJ8AGsI73MjVv9seRAsyRpcR_XbRbx14sQ4xR6FZ65DBWSRXG6ffDQQPHcDfs86FoUWqF5N-WI9tAjG8ev3EpEAPal8hCrW2DuQ2Uk1myiEZkwNfpMHClREPPcKz-RZ1mH7gXwTOg5HT1IcRdLct7FvwhC__CVZ1fsF' }
+    ];
+    let discountPct = 0;
+
+    function updateBagQty(idx, delta) {
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      renderBag();
+    }
+
+    function removeBagItem(idx) {
+      bag.splice(idx, 1);
+      renderBag();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const fb = document.getElementById('coupon-feedback');
+      fb.classList.remove('hidden');
+      if (code === 'FUEL15') {
+        discountPct = 0.15;
+        fb.textContent = 'FUEL15 applied — 15% off!';
+        fb.className = 'font-mono text-label-sm uppercase text-primary';
+      } else {
+        discountPct = 0;
+        fb.textContent = 'Invalid code. Try FUEL15.';
+        fb.className = 'font-mono text-label-sm uppercase text-error';
+      }
+      renderBag();
+    }
+
+    function renderBag() {
+      const totalItems = bag.reduce((s, i) => s + i.qty, 0);
+      const subtotal = bag.reduce((s, i) => s + i.price * i.qty, 0);
+      const delivery = subtotal === 0 || subtotal >= 999 ? 0 : 79;
+      const discount = Math.round(subtotal * discountPct);
+      const finalTotal = subtotal + delivery - discount;
+
+      document.getElementById('bag-count-label').textContent = `${totalItems} ${totalItems === 1 ? 'ITEM' : 'ITEMS'}`;
+      document.getElementById('summary-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('summary-delivery').textContent = delivery === 0 ? 'FREE' : '₹' + delivery;
+      document.getElementById('summary-discount').textContent = discount > 0 ? '-₹' + discount.toLocaleString('en-IN') : '₹0';
+      document.getElementById('summary-total').textContent = '₹' + finalTotal.toLocaleString('en-IN');
+
+      const list = document.getElementById('bag-items');
+      const empty = document.getElementById('empty-bag');
+      if (bag.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      list.innerHTML = bag.map((item, idx) => `
+        <div class="bg-surface border border-outline-variant rounded p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded object-cover border border-outline-variant shrink-0">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">${item.name}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">${item.flavour}</p>
+              <p class="font-mono text-label-sm text-primary tabular-nums mt-1">₹${item.price.toLocaleString('en-IN')} each</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-4">
+            <div class="inline-flex items-center border border-outline-variant rounded bg-surface-container-low">
+              <button type="button" onclick="updateBagQty(${idx}, -1)" aria-label="Decrease" class="w-8 h-8 flex items-center justify-center text-on-surface hover:text-primary">−</button>
+              <span class="w-8 text-center font-mono text-label-md tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateBagQty(${idx}, 1)" aria-label="Increase" class="w-8 h-8 flex items-center justify-center text-on-surface hover:text-primary">+</button>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums min-w-[72px] text-right">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+            <button type="button" onclick="removeBagItem(${idx})" aria-label="Remove item" class="text-outline hover:text-error">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      document.getElementById('order-confirmation').classList.remove('hidden');
+    }
+
+    renderBag();
+  </script>
+
+
+
+</body></html>

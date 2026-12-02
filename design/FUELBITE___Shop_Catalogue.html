@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Collection — FUELBITE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd71b4bc353d0693===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#101411',
+        'electric-lime': '#C7F36B',
+        'energy-orange': '#FF713C',
+        'warm-white': '#F5F2E9',
+        'electric-violet': '#8589FF',
+        'surface': '#101411',
+        'on-surface': '#F5F2E9',
+        'surface-container-low': '#181D19',
+        'surface-container': '#212622',
+        'surface-container-high': '#2D312E',
+        'on-surface-variant': '#C4C7C2',
+        'outline': '#8E928D',
+        'outline-variant': '#444844',
+        'primary': '#C7F36B',
+        'on-primary': '#141F00',
+        'secondary': '#FF713C',
+        'on-secondary': '#390C00',
+        'tertiary': '#8589FF',
+        'on-tertiary': '#06006C',
+        'light-surface': '#F5F2E9',
+        'on-light-surface': '#101411',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#C7F36B',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg': ['56px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@700;800;900&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary py-2 px-4 text-center">
+    <p data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">
+      YOUR FITNESS JOURNEY JUST GOT BETTER. DISCOVER FUELBITE.
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin h-16 md:h-20 flex items-center justify-between gap-4">
+      <!-- Left: Mobile Hamburger + Brand Logo -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <a href="../home/Homepage.html" class="flex items-center gap-2 group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-display text-headline-md uppercase tracking-tight text-on-surface group-hover:text-primary transition-colors duration-state-change">FUELBITE</span>
+        </a>
+      </div>
+
+      <!-- Centre: Primary Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+        <a href="../home/Homepage.html" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Home</a>
+        <a href="#top" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-primary border-b-2 border-primary pb-1">Shop</a>
+        <a href="#top" onclick="quickFilterCategory(&#39;Protein Snacks&#39;)" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Protein Snacks</a>
+        <a href="#top" onclick="quickFilterCategory(&#39;Protein Supplements&#39;)" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Supplements</a>
+        <a href="../home/Homepage.html#build-stack" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">Build Your Stack</a>
+        <a href="../home/Homepage.html#brand-story" data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-state-change pb-1">About Us</a>
+      </nav>
+
+      <!-- Right: Utility Actions -->
+      <div class="flex items-center gap-2 md:gap-3">
+        <button id="search-open-btn" type="button" aria-label="Search products" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        </button>
+        <button id="wishlist-btn" type="button" aria-label="Wishlist" class="hidden sm:inline-flex relative items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+          <span id="wishlist-count" class="hidden absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-secondary text-on-secondary font-mono text-label-sm flex items-center justify-center tabular-nums">0</span>
+        </button>
+        <a href="#footer" aria-label="Account" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </a>
+        <button id="cart-open-btn" type="button" aria-label="Shopping Bag" class="inline-flex items-center gap-2 h-10 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface-container-low border-t border-outline-variant px-4 py-4">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+        <a href="../home/Homepage.html" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Home</a>
+        <a href="#top" class="font-label text-label-md uppercase tracking-wider text-primary py-1">Shop</a>
+        <a href="#top" onclick="quickFilterCategory(&#39;Protein Snacks&#39;)" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Protein Snacks</a>
+        <a href="#top" onclick="quickFilterCategory(&#39;Protein Supplements&#39;)" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Supplements</a>
+        <a href="../home/Homepage.html#build-stack" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">Build Your Stack</a>
+        <a href="../home/Homepage.html#brand-story" class="font-label text-label-md uppercase tracking-wider text-on-surface py-1">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="min-h-screen">
+    <!-- Catalogue Header -->
+    <section class="bg-surface border-b border-outline-variant py-10 md:py-12">
+      <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-label-sm text-primary uppercase tracking-wider mb-2">ALL FUEL • 2026 DROP</p>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">
+            EXPLORE THE FUELBITE COLLECTION.
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <div class="relative flex-1 md:w-72">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" aria-hidden="true">search</span>
+            <input id="catalog-search" type="search" oninput="applyFilters()" placeholder="Search snacks, whey, creatine..." class="w-full bg-surface-container-low border border-outline-variant rounded pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          </div>
+          <label for="sort-select" class="sr-only">Sort products</label>
+          <select id="sort-select" onchange="applyFilters()" class="bg-surface-container-low border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            <option value="popular">Sort: Popularity</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Sort: Newest</option>
+            <option value="rating">Sort: Highest Rated</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalogue Grid (Filters + Products) -->
+    <section class="bg-surface py-10 md:py-12">
+      <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Filter Sidebar -->
+        <aside class="lg:col-span-3 bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-6">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-headline-sm uppercase text-on-surface">Filters</h2>
+            <button type="button" onclick="resetFilters()" class="font-mono text-label-sm text-primary uppercase hover:underline">Reset All</button>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Category</h3>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="cat" value="all" checked onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>All Categories</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="cat" value="Protein Snacks" onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>Protein Snacks</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="cat" value="Protein Supplements" onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>Protein Supplements</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="cat" value="Performance Nutrition" onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>Performance Nutrition</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="cat" value="Healthy Essentials" onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>Healthy Essentials</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Filter (₹) -->
+          <div class="flex flex-col gap-2.5 border-t border-outline-variant pt-4">
+            <h3 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Price (₹)</h3>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="price" value="all" checked onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>All Prices</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="price" value="under-800" onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>Under ₹800</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="price" value="800-1500" onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>₹800 – ₹1,500</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="radio" name="price" value="1500-plus" onchange="applyFilters()" class="bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>₹1,500+</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Protein Content Filter -->
+          <div class="flex flex-col gap-2.5 border-t border-outline-variant pt-4">
+            <h3 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Protein Content</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleProteinFilter(0, this)" class="protein-chip px-3 py-1.5 rounded bg-primary text-on-primary font-mono text-label-sm uppercase">Any</button>
+              <button type="button" onclick="toggleProteinFilter(15, this)" class="protein-chip px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface font-mono text-label-sm uppercase hover:border-primary">15G+</button>
+              <button type="button" onclick="toggleProteinFilter(20, this)" class="protein-chip px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface font-mono text-label-sm uppercase hover:border-primary">20G+</button>
+              <button type="button" onclick="toggleProteinFilter(25, this)" class="protein-chip px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface font-mono text-label-sm uppercase hover:border-primary">25G+</button>
+            </div>
+          </div>
+
+          <!-- Dietary Preference -->
+          <div class="flex flex-col gap-2.5 border-t border-outline-variant pt-4">
+            <h3 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Dietary Preference</h3>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="checkbox" value="Vegan" onchange="applyFilters()" class="diet-check rounded-sm bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>Vegan / Plant-Based</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+                <input type="checkbox" value="Zero Added Sugar" onchange="applyFilters()" class="diet-check rounded-sm bg-surface border-outline-variant text-primary focus:ring-primary">
+                <span>Zero Added Sugar</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Product Grid -->
+        <div class="lg:col-span-9 flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <p id="result-count" class="font-mono text-label-sm text-on-surface-variant uppercase tabular-nums">Showing 8 of 8 products</p>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden bg-surface-container-low border border-outline-variant rounded-md p-12 text-center flex flex-col items-center gap-4">
+            <span class="material-symbols-outlined text-[40px] text-outline" aria-hidden="true">search_off</span>
+            <h3 class="font-headline text-headline-md uppercase text-on-surface">No matching fuel found</h3>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">Try clearing a filter or searching for bars, whey, creatine, or peanut butter.</p>
+            <button type="button" onclick="resetFilters()" class="bg-primary text-on-primary font-label text-label-md uppercase tracking-wider px-5 py-2.5 rounded hover:bg-warm-white hover:text-midnight transition-colors">
+              Clear All Filters
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Matches Homepage Shell) -->
+  <footer id="footer" class="bg-surface text-on-surface pt-16 pb-10 border-t border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-4 md:px-page-margin flex flex-col gap-12">
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-8">
+        <div class="col-span-2 flex flex-col gap-4">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-display text-headline-md uppercase">FUELBITE</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+            Real nutrition. Bold flavours. Made for your grind across India.
+          </p>
+          <p class="font-mono text-label-sm text-on-surface-variant">hello@fuelbite.in • +91 80 4123 9800</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Shop</h3>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">All Products</a>
+          <a href="#top" onclick="quickFilterCategory(&#39;Protein Snacks&#39;)" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Protein Snacks</a>
+          <a href="#top" onclick="quickFilterCategory(&#39;Protein Supplements&#39;)" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Supplements</a>
+          <a href="#top" onclick="quickFilterCategory(&#39;Performance Nutrition&#39;)" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Performance Nutrition</a>
+          <a href="#top" onclick="quickFilterCategory(&#39;Healthy Essentials&#39;)" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Healthy Essentials</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Company</h3>
+          <a href="../home/Homepage.html#brand-story" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">About Us</a>
+          <a href="../home/Homepage.html#brand-story" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Brand Story</a>
+          <a href="../home/Homepage.html#newsletter" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Contact</a>
+          <a href="../home/Homepage.html#newsletter" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Careers</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Customer Support</h3>
+          <a href="../home/Homepage.html#macro-explorer" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">FAQs</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Shipping</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Returns</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Track Order</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-primary">Legal</h3>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Privacy Policy</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Terms and Conditions</a>
+          <a href="#top" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Disclaimer</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 FUELBITE Nutrition Pvt. Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">UPI</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">RUPAY</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">VISA</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">MASTERCARD</span>
+          <span class="px-2 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Search Overlay -->
+  <div id="search-overlay" class="hidden fixed inset-0 z-50 bg-surface/95 flex items-start justify-center pt-24 px-4">
+    <div class="w-full max-w-2xl bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-sm text-primary uppercase">SEARCH FUELBITE</span>
+        <button id="search-close-btn" type="button" aria-label="Close search" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <input type="search" placeholder="Search protein bars, whey, creatine, peanut butter..." class="w-full bg-surface border border-outline-variant rounded px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+    </div>
+  </div>
+
+  <!-- Interactive Shopping Bag Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-surface/80">
+    <div class="w-full max-w-md bg-surface-container-low border-l border-outline-variant h-full p-6 flex flex-col justify-between">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+          <h2 class="font-headline text-headline-md uppercase text-on-surface">Your Fuel Bag</h2>
+          <button id="cart-close-btn" type="button" aria-label="Close bag" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="cart-items" class="flex flex-col gap-3">
+          <p class="font-body text-body-md text-on-surface-variant">Your bag is empty. Add a product to get started.</p>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-on-surface-variant">Subtotal</span>
+          <span id="cart-subtotal" class="font-mono text-mono-md text-primary tabular-nums">₹0</span>
+        </div>
+        <button type="button" class="w-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider py-3 rounded hover:bg-warm-white hover:text-midnight transition-colors">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="1e85e0e1dc6f19ee===../../images/bestseller_choco_bar.jpg|||75251571e69adc98===../../images/bestseller_pb_brownie.jpg|||b6ee9c99d065a289===../../images/bestseller_whey_choc.jpg|||486f6d24c6af769c===../../images/bestseller_creatine.jpg|||9f98aa7676c8adc7===../../images/shop_plant_protein.jpg|||abc531e27f86253d===../../images/shop_protein_chips.jpg|||2a89795cf4ed313e===../../images/cat_hydration.jpg|||86f6439e64added1===../../images/cat_healthy_essentials.jpg">
+    const products = [
+      { id: 1, name: 'Choco Crunch Protein Bar', flavour: 'Belgian Dark Cocoa • Box of 6', category: 'Protein Snacks', price: 749, protein: 20, macroLabel: '20G PROTEIN / 55G', rating: 4.9, reviews: 412, badge: 'BESTSELLER', badgeStyle: 'bg-secondary text-on-secondary', diet: ['Zero Added Sugar'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBM4VaybylcCMM2IaoDt4IXAI0yDXFqqHvD8V4KKXnrhTF_yGUPl7-naVl9yM1omRvk3BERkCjqNVjePlWD7dKKg-zDXJ8AGsI73MjVv9seRAsyRpcR_XbRbx14sQ4xR6FZ65DBWSRXG6ffDQQPHcDfs86FoUWqF5N-WI9tAjG8ev3EpEAPal8hCrW2DuQ2Uk1myiEZkwNfpMHClREPPcKz-RZ1mH7gXwTOg5HT1IcRdLct7FvwhC__CVZ1fsF', newest: 3 },
+      { id: 2, name: 'Peanut Butter Protein Brownie', flavour: 'Roasted Salted PB • Box of 6', category: 'Protein Snacks', price: 699, protein: 16, macroLabel: '16G PROTEIN / 60G', rating: 4.8, reviews: 289, badge: 'NEW', badgeStyle: 'bg-primary text-on-primary', diet: ['Zero Added Sugar'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDvHntG35uVBDDK8fARqkKk3dHLabCSlR1Jrs5VnMSOH4XLTpvm6wRSPOpDiF_sM22X_4DhX34iVov0szEQglTNNeWb2mKifAOpb6cwkhVPn1gKGQ8wb2NXFc1-N0HiSNJZ-8AMRg6hnRMCYL9GvkfvKNflZU4PsCpUHufG4VIHRnrCEWoWeAgIFLeOeX9NDfnJ2aZcfAyheRnlZbKZxy7tKc1DDveYj9yMGRXkPiuMZ9lVzlB3KFhPHfXD1fVwbw', newest: 8 },
+      { id: 3, name: 'Rich Chocolate Whey Protein', flavour: 'Double Dutch Cocoa • 1 kg', category: 'Protein Supplements', price: 2499, protein: 25, macroLabel: '25G PROTEIN / 33G', rating: 4.9, reviews: 834, badge: 'BESTSELLER', badgeStyle: 'bg-secondary text-on-secondary', diet: ['Zero Added Sugar'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkdCNF7HDaD4ANPmFx1HZxUzvw1Q58Rn6nFqHRNUa-MZ4axjM9yzQg1GUIeIcyfUjARDOnRyvKy4bLg6NeneYOiD47NFaF-7R-vNgBbcofGUFa9k1Hs6RbHRyM_uXcuUh1lCOYg2ycxhu93UKvqk3xJF12BcKfTc7sx4TX-FhPidEU8_wZxSlfz1oDtnDTW8cdTAdpTYbtBrbWxQqGz4ZVuIjl_ulAHMH5_JJ6tpUBo5atoix_56ts60PBnISE', newest: 5 },
+      { id: 4, name: 'Classic Creatine Monohydrate', flavour: 'Unflavoured • 250g', category: 'Performance Nutrition', price: 899, protein: 0, macroLabel: '5G MICRONISED / SCOOP', rating: 4.9, reviews: 521, badge: 'POPULAR', badgeStyle: 'bg-tertiary text-on-tertiary', diet: ['Vegan', 'Zero Added Sugar'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrANwZQ1pOBMWbJ_pTCnK5SEjY8EMObFqImtW5uzORY5obzt4kaG3cj7-rBFLCTTTfVKMZbSjAguFlfcsVBa6HISvZxDQSH3pHxeN515oiZ5Qw9ZpW7WVZXbPbm0oJu7_TMpHicIY3JXDo9biTGtDLjxE2x-Ove_UaMaahMVShLJ6OdRWqRgOJQzvUoGXYk68UXNuHcHh82goIiH6MPJtarKW-3N5mxIZQIqdtAHkoqy4akLhs_Y6JjpLDmbA48', newest: 4 },
+      { id: 5, name: 'Plant-Based Pea & Rice Protein', flavour: 'Cafe Mocha • 1 kg', category: 'Protein Supplements', price: 2199, protein: 24, macroLabel: '24G PROTEIN / 35G', rating: 4.7, reviews: 198, badge: 'NEW', badgeStyle: 'bg-primary text-on-primary', diet: ['Vegan', 'Zero Added Sugar'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMKyCAjtzrZzTxB_D1DVzFFA5HVRpkEzH7nPRLdwMQLo0iX6LmMbcyn6roFCdyBDWl-CovGfxPoGVaKMq6K2aG5YAIZLoYfX9PZfBZOChN1Ptn5BdGDNiWweIv_YZdH5Shy1K4TktoRDKqKr4BnC3sUB61O77XrMOXDAC6quPOQGfBeUvbV0J23ZlCA2blo9dystjoXxNg86pDb026qbjdeqdxFNMjwfih1Jn4-UYV1_LJ1XDonEPfJsZyHg', newest: 7 },
+      { id: 6, name: 'Peri-Peri Baked Protein Chips', flavour: 'Spicy Peri-Peri • Pack of 6', category: 'Protein Snacks', price: 499, protein: 15, macroLabel: '15G PROTEIN / 45G', rating: 4.8, reviews: 310, badge: 'POPULAR', badgeStyle: 'bg-tertiary text-on-tertiary', diet: ['Vegan'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrB_oyFCAVp49dM0ybmHJ8EsljsUR6OUIMw4cjBeniVd8my5WZJW1N3SNr2RJsCITZNFAVUhokP5nmJiJ7pSzBAu03pZgntKSN-MgnRHbXFNZ_0m3cyqUFNrJzDHVoeIKyuoPsq5EcCav4tyaPdEeFs-V4N1sLNOWCNXsHsJfBxfdN7sgXtFYphLvHMXhKVQcJ2GGkdnClSSNOCIPvbFmcVkXhwcD_wiCyb5H_tptiURJD-ITZHys_4hQTrK', newest: 6 },
+      { id: 7, name: 'Electrolyte Hydration Mix', flavour: 'Mango Chill • 20 Sachets', category: 'Performance Nutrition', price: 599, protein: 0, macroLabel: 'ZERO SUGAR ELECTROLYTES', rating: 4.8, reviews: 164, badge: 'NEW', badgeStyle: 'bg-primary text-on-primary', diet: ['Vegan', 'Zero Added Sugar'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgkvG85c7O44um-pPXhxIr3bLoegJ-cwYmePqGwxXrG6Ib1gDc92Gighpj_0pxNiOfaV8aZDxrVMCdXeV8URIMEMP2Or5LQtQr9nC9q3uMI0lsh__-amnfnqVO7qm1TeZDYDyqdWJ6sIJ2c74ZPyywyb8XMkpTtOs01M7ptU7pohhkoJAlzBPj78BqBigJvYgV-UkcjJj_QaTE94FfhhVSUOii-3Hjav-3Rz2JIwX9TSGmYzcN', newest: 9 },
+      { id: 8, name: 'High-Protein Crunchy Peanut Butter', flavour: 'Dark Roast • 500g Jar', category: 'Healthy Essentials', price: 449, protein: 10, macroLabel: '10G PROTEIN / 32G', rating: 4.9, reviews: 472, badge: 'BESTSELLER', badgeStyle: 'bg-secondary text-on-secondary', diet: ['Vegan', 'Zero Added Sugar'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrB7Sh7YhXsw6B0nAz3dMd_qnASEwPahbtk-1luqg3IGaoaLvFl1kuOh_yfMbiMjYM_UYylEVZ-MkrCju6CEoAOGJpjvNJoZ4z3Juj-mtiDzAg0PnHZWOfk-xZ_o0EmvKoP0SkSZbujDmnM_-WWtlzB9333tQT0B7RLRiAl2ejPf6nI0n41vF6w4mZ9p7nrdZUhDmeT6lQhcH83VObPWGjEDpK71L4bhDigAcwNXM6LHwcA213gDGv25Xalj5o-vhaY', newest: 2 }
+    ];
+
+    let minProtein = 0;
+    const cart = [];
+    let wishlistCount = 0;
+
+    function toggleProteinFilter(val, btn) {
+      minProtein = val;
+      document.querySelectorAll('.protein-chip').forEach(c => {
+        c.className = 'protein-chip px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface font-mono text-label-sm uppercase hover:border-primary';
+      });
+      btn.className = 'protein-chip px-3 py-1.5 rounded bg-primary text-on-primary font-mono text-label-sm uppercase';
+      applyFilters();
+    }
+
+    function quickFilterCategory(cat) {
+      const radio = document.querySelector(`input[name="cat"][value="${cat}"]`);
+      if (radio) {
+        radio.checked = true;
+        applyFilters();
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('catalog-search').value = '';
+      document.querySelector('input[name="cat"][value="all"]').checked = true;
+      document.querySelector('input[name="price"][value="all"]').checked = true;
+      document.querySelectorAll('.diet-check').forEach(c => c.checked = false);
+      minProtein = 0;
+      const firstChip = document.querySelector('.protein-chip');
+      if (firstChip) toggleProteinFilter(0, firstChip);
+      else applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('catalog-search').value.trim().toLowerCase();
+      const cat = document.querySelector('input[name="cat"]:checked').value;
+      const price = document.querySelector('input[name="price"]:checked').value;
+      const diets = Array.from(document.querySelectorAll('.diet-check:checked')).map(c => c.value);
+      const sort = document.getElementById('sort-select').value;
+
+      let filtered = products.filter(p => {
+        if (q && !p.name.toLowerCase().includes(q) && !p.flavour.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q)) return false;
+        if (cat !== 'all' && p.category !== cat) return false;
+        if (price === 'under-800' && p.price >= 800) return false;
+        if (price === '800-1500' && (p.price < 800 || p.price > 1500)) return false;
+        if (price === '1500-plus' && p.price <= 1500) return false;
+        if (minProtein > 0 && p.protein < minProtein) return false;
+        if (diets.length > 0 && !diets.every(d => p.diet.includes(d))) return false;
+        return true;
+      });
+
+      if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else if (sort === 'newest') filtered.sort((a, b) => b.newest - a.newest);
+      else if (sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+      else filtered.sort((a, b) => b.reviews - a.reviews);
+
+      renderGrid(filtered);
+    }
+
+    function renderGrid(items) {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+      document.getElementById('result-count').textContent = `Showing ${items.length} of ${products.length} products`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = items.map(p => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-primary h-full">
+          <div>
+            <div class="relative aspect-square bg-surface-container">
+              <a href="../product/ProductDetails.html" class="block w-full h-full">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+              </a>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm ${p.badgeStyle} font-mono text-label-sm uppercase">${p.badge}</span>
+              <button type="button" onclick="toggleWishlist(this)" aria-label="Wishlist ${p.name}" class="absolute top-3 right-3 w-9 h-9 rounded bg-surface/90 border border-outline-variant text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-label-sm text-primary uppercase">${p.macroLabel}</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">${p.rating} ★ (${p.reviews})</span>
+              </div>
+              <a href="../product/ProductDetails.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">${p.name}</a>
+              <p class="font-body text-body-sm text-on-surface-variant">${p.flavour}</p>
+            </div>
+          </div>
+          <div class="p-4 pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+            <span class="font-mono text-mono-md text-on-surface tabular-nums">₹${p.price.toLocaleString('en-IN')}</span>
+            <button type="button" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', '${p.flavour.replace(/'/g, "\\'")}', ${p.price})" class="flex-1 bg-primary text-on-primary font-label text-label-md uppercase tracking-wider py-2.5 px-3 rounded hover:bg-warm-white hover:text-midnight transition-colors duration-state-change">
+              Add to Bag
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(name, variant, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) existing.qty += 1;
+      else cart.push({ name, variant, price, qty: 1 });
+      renderCart();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = totalQty;
+      document.getElementById('cart-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Your bag is empty. Add a product to get started.</p>';
+        return;
+      }
+      container.innerHTML = cart.map(item => `
+        <div class="bg-surface border border-outline-variant rounded p-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-title text-title-md text-on-surface">${item.name}</p>
+            <p class="font-body text-body-sm text-on-surface-variant">${item.variant} × ${item.qty}</p>
+          </div>
+          <span class="font-mono text-mono-md text-primary tabular-nums">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleWishlist(btn) {
+      const isSaved = btn.classList.toggle('text-secondary');
+      wishlistCount += isSaved ? 1 : -1;
+      const badge = document.getElementById('wishlist-count');
+      badge.textContent = wishlistCount;
+      badge.classList.toggle('hidden', wishlistCount <= 0);
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.getElementById('search-open-btn').addEventListener('click', () => {
+      document.getElementById('search-overlay').classList.remove('hidden');
+    });
+    document.getElementById('search-close-btn').addEventListener('click', () => {
+      document.getElementById('search-overlay').classList.add('hidden');
+    });
+    document.getElementById('cart-open-btn').addEventListener('click', () => {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    });
+    document.getElementById('cart-close-btn').addEventListener('click', () => {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    });
+
+    applyFilters();
+  </script>
+
+
+
+</body></html>

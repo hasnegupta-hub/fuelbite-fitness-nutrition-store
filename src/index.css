@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #101411;
+  --color-electric-lime: #C7F36B;
+  --color-energy-orange: #FF713C;
+  --color-warm-white: #F5F2E9;
+  --color-electric-violet: #8589FF;
+
+  --color-surface: #101411;
+  --color-on-surface: #F5F2E9;
+  --color-surface-container-low: #181D19;
+  --color-surface-container: #212622;
+  --color-surface-container-high: #2D312E;
+  --color-on-surface-variant: #C4C7C2;
+  --color-outline: #8E928D;
+  --color-outline-variant: #444844;
+
+  --color-primary: #C7F36B;
+  --color-on-primary: #141F00;
+  --color-secondary: #FF713C;
+  --color-on-secondary: #390C00;
+  --color-tertiary: #8589FF;
+  --color-on-tertiary: #06006C;
+
+  --color-light-surface: #F5F2E9;
+  --color-on-light-surface: #101411;
+
+  --color-error: #FF5449;
+  --color-on-error: #410002;
+  --color-success: #C7F36B;
+  --color-on-success: #141F00;
+
+  --font-display: "Sofia Sans Condensed", sans-serif;
+  --font-headline: "Sofia Sans Condensed", sans-serif;
+  --font-title: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --spacing-section: 64px;
+  --spacing-page-margin: 40px;
+
+  --transition-timing-function-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

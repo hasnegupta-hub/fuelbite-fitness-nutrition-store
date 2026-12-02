@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Mobile — FUELBITE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd71b4bc353d0693===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#101411',
+        'electric-lime': '#C7F36B',
+        'energy-orange': '#FF713C',
+        'warm-white': '#F5F2E9',
+        'electric-violet': '#8589FF',
+        'surface': '#101411',
+        'on-surface': '#F5F2E9',
+        'surface-container-low': '#181D19',
+        'surface-container': '#212622',
+        'surface-container-high': '#2D312E',
+        'on-surface-variant': '#C4C7C2',
+        'outline': '#8E928D',
+        'outline-variant': '#444844',
+        'primary': '#C7F36B',
+        'on-primary': '#141F00',
+        'secondary': '#FF713C',
+        'on-secondary': '#390C00',
+        'tertiary': '#8589FF',
+        'on-tertiary': '#06006C',
+        'light-surface': '#F5F2E9',
+        'on-light-surface': '#101411',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#C7F36B',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '72px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg': ['56px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@700;800;900&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Compact Mobile Navigation -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="px-4 h-14 flex items-center justify-between gap-3">
+      <a href="../home-mobile/HomepageMobile.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-display text-headline-sm uppercase text-on-surface">SHOP FUELBITE</span>
+      <a href="../checkout-mobile/CheckoutMobile.html" aria-label="Shopping Bag" class="inline-flex items-center gap-1.5 h-10 px-3 rounded bg-surface-container-low border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+        <span id="cart-count" class="inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums">2</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="min-h-screen px-4 py-6 flex flex-col gap-5">
+    <!-- Search + Filter Row -->
+    <div class="flex flex-col gap-3">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" aria-hidden="true">search</span>
+        <input id="mob-search" type="search" oninput="filterMobile(currentCat)" placeholder="Search bars, whey, creatine..." class="w-full bg-surface-container-low border border-outline-variant rounded pl-10 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      </div>
+
+      <!-- Touch-friendly Category Chips -->
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" onclick="filterMobile(&#39;all&#39;, this)" class="cat-chip shrink-0 px-3.5 py-2 rounded bg-primary text-on-primary font-mono text-label-sm uppercase">All</button>
+        <button type="button" onclick="filterMobile(&#39;Snacks&#39;, this)" class="cat-chip shrink-0 px-3.5 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-mono text-label-sm uppercase">Snacks</button>
+        <button type="button" onclick="filterMobile(&#39;Supplements&#39;, this)" class="cat-chip shrink-0 px-3.5 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-mono text-label-sm uppercase">Supplements</button>
+        <button type="button" onclick="filterMobile(&#39;Performance&#39;, this)" class="cat-chip shrink-0 px-3.5 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-mono text-label-sm uppercase">Performance</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Mobile Product Grid -->
+    <div id="mob-grid" class="grid grid-cols-2 gap-3 items-stretch">
+      <!-- Rendered by JS -->
+    </div>
+  </main>
+
+  <script data-stitch-original-script="1e85e0e1dc6f19ee===../../images/bestseller_choco_bar.jpg|||75251571e69adc98===../../images/bestseller_pb_brownie.jpg|||b6ee9c99d065a289===../../images/bestseller_whey_choc.jpg|||9f98aa7676c8adc7===../../images/shop_plant_protein.jpg|||486f6d24c6af769c===../../images/bestseller_creatine.jpg|||2a89795cf4ed313e===../../images/cat_hydration.jpg">
+    const items = [
+      { name: 'Choco Crunch Bar', cat: 'Snacks', macro: '20G PROTEIN', price: 749, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBM4VaybylcCMM2IaoDt4IXAI0yDXFqqHvD8V4KKXnrhTF_yGUPl7-naVl9yM1omRvk3BERkCjqNVjePlWD7dKKg-zDXJ8AGsI73MjVv9seRAsyRpcR_XbRbx14sQ4xR6FZ65DBWSRXG6ffDQQPHcDfs86FoUWqF5N-WI9tAjG8ev3EpEAPal8hCrW2DuQ2Uk1myiEZkwNfpMHClREPPcKz-RZ1mH7gXwTOg5HT1IcRdLct7FvwhC__CVZ1fsF' },
+      { name: 'PB Protein Brownie', cat: 'Snacks', macro: '16G PROTEIN', price: 699, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDvHntG35uVBDDK8fARqkKk3dHLabCSlR1Jrs5VnMSOH4XLTpvm6wRSPOpDiF_sM22X_4DhX34iVov0szEQglTNNeWb2mKifAOpb6cwkhVPn1gKGQ8wb2NXFc1-N0HiSNJZ-8AMRg6hnRMCYL9GvkfvKNflZU4PsCpUHufG4VIHRnrCEWoWeAgIFLeOeX9NDfnJ2aZcfAyheRnlZbKZxy7tKc1DDveYj9yMGRXkPiuMZ9lVzlB3KFhPHfXD1fVwbw' },
+      { name: 'Rich Choc Whey', cat: 'Supplements', macro: '25G PROTEIN', price: 2499, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkdCNF7HDaD4ANPmFx1HZxUzvw1Q58Rn6nFqHRNUa-MZ4axjM9yzQg1GUIeIcyfUjARDOnRyvKy4bLg6NeneYOiD47NFaF-7R-vNgBbcofGUFa9k1Hs6RbHRyM_uXcuUh1lCOYg2ycxhu93UKvqk3xJF12BcKfTc7sx4TX-FhPidEU8_wZxSlfz1oDtnDTW8cdTAdpTYbtBrbWxQqGz4ZVuIjl_ulAHMH5_JJ6tpUBo5atoix_56ts60PBnISE' },
+      { name: 'Plant Protein 1kg', cat: 'Supplements', macro: '24G PROTEIN', price: 2199, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMKyCAjtzrZzTxB_D1DVzFFA5HVRpkEzH7nPRLdwMQLo0iX6LmMbcyn6roFCdyBDWl-CovGfxPoGVaKMq6K2aG5YAIZLoYfX9PZfBZOChN1Ptn5BdGDNiWweIv_YZdH5Shy1K4TktoRDKqKr4BnC3sUB61O77XrMOXDAC6quPOQGfBeUvbV0J23ZlCA2blo9dystjoXxNg86pDb026qbjdeqdxFNMjwfih1Jn4-UYV1_LJ1XDonEPfJsZyHg' },
+      { name: 'Classic Creatine', cat: 'Performance', macro: '5G PURE', price: 899, img: 'https://lh3.googleusercontent.com/aida/ALJJyrANwZQ1pOBMWbJ_pTCnK5SEjY8EMObFqImtW5uzORY5obzt4kaG3cj7-rBFLCTTTfVKMZbSjAguFlfcsVBa6HISvZxDQSH3pHxeN515oiZ5Qw9ZpW7WVZXbPbm0oJu7_TMpHicIY3JXDo9biTGtDLjxE2x-Ove_UaMaahMVShLJ6OdRWqRgOJQzvUoGXYk68UXNuHcHh82goIiH6MPJtarKW-3N5mxIZQIqdtAHkoqy4akLhs_Y6JjpLDmbA48' },
+      { name: 'Hydration Mix', cat: 'Performance', macro: 'ZERO SUGAR', price: 599, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgkvG85c7O44um-pPXhxIr3bLoegJ-cwYmePqGwxXrG6Ib1gDc92Gighpj_0pxNiOfaV8aZDxrVMCdXeV8URIMEMP2Or5LQtQr9nC9q3uMI0lsh__-amnfnqVO7qm1TeZDYDyqdWJ6sIJ2c74ZPyywyb8XMkpTtOs01M7ptU7pohhkoJAlzBPj78BqBigJvYgV-UkcjJj_QaTE94FfhhVSUOii-3Hjav-3Rz2JIwX9TSGmYzcN' }
+    ];
+    let currentCat = 'all';
+    let bagCount = 2;
+
+    function filterMobile(cat, btn) {
+      currentCat = cat;
+      if (btn) {
+        document.querySelectorAll('.cat-chip').forEach(c => {
+          c.className = 'cat-chip shrink-0 px-3.5 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-mono text-label-sm uppercase';
+        });
+        btn.className = 'cat-chip shrink-0 px-3.5 py-2 rounded bg-primary text-on-primary font-mono text-label-sm uppercase';
+      }
+      const q = document.getElementById('mob-search').value.trim().toLowerCase();
+      const filtered = items.filter(i => (cat === 'all' || i.cat === cat) && (!q || i.name.toLowerCase().includes(q)));
+      document.getElementById('mob-grid').innerHTML = filtered.map(p => `
+        <article class="bg-surface-container-low border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="${p.img}" alt="${p.name}" class="w-full aspect-square object-cover">
+            <div class="p-3 flex flex-col gap-1">
+              <span class="font-mono text-label-sm text-primary">${p.macro}</span>
+              <h2 class="font-title text-body-md font-semibold text-on-surface">${p.name}</h2>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹${p.price.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+          <div class="p-3 pt-0">
+            <button type="button" onclick="bagCount++; document.getElementById('cart-count').textContent = bagCount;" class="w-full bg-primary text-on-primary font-label text-label-md uppercase py-2 rounded">Add</button>
+          </div>
+        </article>
+      `).join('');
+    }
+    filterMobile('all');
+  </script>
+
+
+
+</body></html>
