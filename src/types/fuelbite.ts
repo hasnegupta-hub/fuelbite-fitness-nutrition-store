@@ -68,16 +68,34 @@ export interface CartItem {
   img: string;
 }
 
+
 export interface OrderRecord {
   id: string;
   date: string;
   status: 'Confirmed' | 'Packed' | 'In Transit' | 'Delivered';
+
+  // Delivery and payment details
+  customerName?: string;
+  phone?: string;
+  email?: string;
+  street?: string;
   city: string;
+  state?: string;
+  pinCode?: string;
   paymentMethod: string;
+
+  // Price breakdown
+  subtotal?: number;
+  delivery?: number;
+  discount?: number;
+  couponCode?: string;
   total: number;
+
+  // Ordered products
   itemsSummary: string;
   items: CartItem[];
 }
+
 
 export interface AddressRecord {
   id: string;

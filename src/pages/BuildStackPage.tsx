@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
 import { ProductCategory } from '../types/fuelbite';
 import { SmartImage } from '../components/SmartImage';
 
@@ -52,11 +51,11 @@ const GROUPS: Array<{
 ];
 
 export const BuildStackPage: React.FC = () => {
-  const { addToCart, navigate } = useStore();
+  const { addToCart, navigate,products } = useStore();
 
   const [selectedFlavours, setSelectedFlavours] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
-    PRODUCTS.forEach((p) => {
+    products.forEach((p) => {
       init[p.id] = p.flavours[0];
     });
     return init;
@@ -69,7 +68,7 @@ export const BuildStackPage: React.FC = () => {
       flavour: 'Double Dutch Cocoa',
       price: 2499,
       qty: 1,
-      img: PRODUCTS[2].img,
+     img: products.find((p) => p.id === 'rich-choc-whey')?.img ?? '',
     },
     {
       productId: 'choco-crunch-bar',
@@ -77,14 +76,14 @@ export const BuildStackPage: React.FC = () => {
       flavour: 'Belgian Dark Cocoa',
       price: 749,
       qty: 1,
-      img: PRODUCTS[0].img,
+      img: products.find((p) => p.id === 'choco-crunch-bar')?.img ?? '',
     },
   ]);
 
   const [addedBanner, setAddedBanner] = useState(false);
 
   const addToStack = (productId: string) => {
-    const product = PRODUCTS.find((p) => p.id === productId);
+    const product = products.find((p) => p.id === productId);
     if (!product) return;
     const flavour = selectedFlavours[productId] || product.flavours[0];
     setAddedBanner(false);
@@ -174,7 +173,7 @@ export const BuildStackPage: React.FC = () => {
           {/* LEFT: 4 Grouped Categories */}
           <div className="lg:col-span-8 flex flex-col gap-10">
             {GROUPS.map((grp) => {
-              const groupProducts = PRODUCTS.filter((p) => p.category === grp.category);
+              const groupProducts = products.filter((p) => p.category === grp.category);
               return (
                 <div key={grp.title} className="flex flex-col gap-4">
                   <div className="flex items-center justify-between border-b border-outline-variant pb-3">

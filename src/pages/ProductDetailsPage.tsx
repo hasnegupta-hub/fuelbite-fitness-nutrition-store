@@ -1,29 +1,81 @@
+
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Heart, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
 import { SmartImage } from '../components/SmartImage';
 
 export const ProductDetailsPage: React.FC = () => {
-  const { selectedProductId, navigate, addToCart, toggleWishlist, isWishlisted } = useStore();
+  const {
+    selectedProductId,
+    navigate,
+    addToCart,
+    toggleWishlist,
+    isWishlisted,
+    products,
+    productsLoading,
+  } = useStore();
 
-  const product = PRODUCTS.find((p) => p.id === selectedProductId) || PRODUCTS[2];
+  // Find the selected product from MongoDB products.
+  const product =
+    products.find((p) => p.id === selectedProductId) ??
+    products[2] ??
+    products[0];
+
   const [activeImgIdx, setActiveImgIdx] = useState(0);
-  const [selectedFlavour, setSelectedFlavour] = useState(product.flavours[0]);
+  const [selectedFlavour, setSelectedFlavour] = useState(
+    product?.flavours?.[0] ?? ''
+  );
   const [qty, setQty] = useState(1);
 
+  // Reset selections whenever the selected product changes.
   useEffect(() => {
+    if (!product) return;
+
     setActiveImgIdx(0);
-    setSelectedFlavour(product.flavours[0]);
+    setSelectedFlavour(product.flavours?.[0] ?? '');
     setQty(1);
-  }, [product.id]);
+  }, [product?.id]);
+
+  // Handle loading and empty product states safely.
+  if (!product) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-surface px-4">
+        <div className="text-center flex flex-col items-center gap-4">
+          <h2 className="font-display text-3xl font-extrabold uppercase text-on-surface">
+            {productsLoading ? 'LOADING PRODUCT...' : 'PRODUCT NOT FOUND'}
+          </h2>
+
+          <p className="font-body text-sm text-on-surface-variant">
+            {productsLoading
+              ? 'Finding your fuel...'
+              : 'This product is currently unavailable.'}
+          </p>
+
+          {!productsLoading && (
+            <button
+              type="button"
+              onClick={() => navigate('shop', { category: 'all' })}
+              className="bg-primary text-on-primary px-6 py-3 rounded font-label font-bold uppercase text-sm"
+            >
+              Browse Products
+            </button>
+          )}
+        </div>
+      </main>
+    );
+  }
 
   const wished = isWishlisted(product.id);
+
   const savePct = product.compareAtPrice
-    ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
+    ? Math.round(
+        ((product.compareAtPrice - product.price) / product.compareAtPrice) * 100
+      )
     : 0;
 
-  const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+  const related = products
+    .filter((p) => p.id !== product.id)
+    .slice(0, 3);
 
   const handleAdd = (goCheckout = false) => {
     addToCart(
@@ -37,6 +89,7 @@ export const ProductDetailsPage: React.FC = () => {
       qty,
       !goCheckout
     );
+
     if (goCheckout) {
       navigate('checkout');
     }
@@ -54,7 +107,9 @@ export const ProductDetailsPage: React.FC = () => {
           >
             Home
           </button>
+
           <span aria-hidden="true">/</span>
+
           <button
             type="button"
             onClick={() => navigate('shop', { category: product.category })}
@@ -62,14 +117,17 @@ export const ProductDetailsPage: React.FC = () => {
           >
             {product.category}
           </button>
+
           <span aria-hidden="true">/</span>
+
           <span className="text-primary">{product.name}</span>
         </div>
       </div>
 
-      {/* Main Product Hero (Left Gallery + Right Buy Box) */}
+      {/* Main Product Hero */}
       <section className="bg-surface py-10 md:py-14 border-b border-outline-variant">
         <div className="max-w-[1360px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
           {/* LEFT: Image Gallery */}
           <div className="lg:col-span-6 flex flex-col gap-4">
             <div className="aspect-square bg-surface-container-low border border-outline-variant rounded-md overflow-hidden">
@@ -80,47 +138,31 @@ export const ProductDetailsPage: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-4 gap-3">
-              {product.gallery.map((imgSrc, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setActiveImgIdx(idx)}
-                  aria-label={`View image ${idx + 1} of ${product.name}`}
-                  className={`aspect-square rounded overflow-hidden bg-surface-container transition-colors cursor-pointer ${
-                    activeImgIdx === idx
-                      ? 'border-2 border-primary'
-                      : 'border border-outline-variant hover:border-primary'
-                  }`}
-                >
-                  <SmartImage
-                    src={imgSrc}
-                    alt={`${product.name} preview ${idx + 1}`}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+
           </div>
 
-          {/* RIGHT: Product Info & Actions */}
+          {/* RIGHT: Product Info */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-3">
                 <span className="px-2.5 py-1 rounded-sm bg-secondary text-on-secondary font-mono text-[11px] font-semibold uppercase">
                   {product.badge}
                 </span>
+
                 <span className="font-mono text-[11px] font-semibold text-primary uppercase">
                   {product.macroLabel}
                 </span>
               </div>
+
               <h1 className="font-display text-[32px] leading-[36px] md:text-[56px] md:leading-[58px] font-black uppercase text-on-surface text-balance">
                 {product.name}
               </h1>
+
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[12px] font-bold text-primary tabular-nums">
                   ★★★★★ {product.rating}
                 </span>
+
                 <a
                   href="#reviews"
                   className="font-body text-[12px] text-on-surface-variant underline hover:text-primary tabular-nums"
@@ -134,16 +176,19 @@ export const ProductDetailsPage: React.FC = () => {
               <span className="font-display text-[40px] leading-none font-extrabold text-on-surface tabular-nums">
                 ₹{product.price.toLocaleString('en-IN')}
               </span>
+
               {product.compareAtPrice && (
                 <>
                   <span className="font-mono text-[14px] text-outline line-through tabular-nums">
                     ₹{product.compareAtPrice.toLocaleString('en-IN')}
                   </span>
+
                   <span className="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-mono text-[11px] font-semibold uppercase">
                     SAVE {savePct}%
                   </span>
                 </>
               )}
+
               <span className="font-body text-[12px] text-on-surface-variant ml-auto">
                 Incl. of all taxes
               </span>
@@ -160,9 +205,11 @@ export const ProductDetailsPage: React.FC = () => {
                   Flavour: <strong className="text-primary">{selectedFlavour}</strong>
                 </span>
               </div>
+
               <div className="flex flex-wrap gap-2.5">
                 {product.flavours.map((flv) => {
                   const active = flv === selectedFlavour;
+
                   return (
                     <button
                       key={flv}
@@ -187,6 +234,7 @@ export const ProductDetailsPage: React.FC = () => {
                 <CheckCircle2 className="w-[18px] h-[18px]" aria-hidden="true" />
                 <span>In Stock • Ships in 24 hrs across India</span>
               </div>
+
               <div className="inline-flex items-center border border-outline-variant rounded bg-surface-container-low">
                 <button
                   type="button"
@@ -196,9 +244,11 @@ export const ProductDetailsPage: React.FC = () => {
                 >
                   <Minus className="w-4 h-4" aria-hidden="true" />
                 </button>
+
                 <span className="w-10 text-center font-mono text-[14px] text-on-surface tabular-nums">
                   {qty}
                 </span>
+
                 <button
                   type="button"
                   aria-label="Increase quantity"
@@ -220,6 +270,7 @@ export const ProductDetailsPage: React.FC = () => {
                 <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                 <span>Add to Bag</span>
               </button>
+
               <button
                 type="button"
                 onClick={() => handleAdd(true)}
@@ -227,6 +278,7 @@ export const ProductDetailsPage: React.FC = () => {
               >
                 Buy Now
               </button>
+
               <button
                 type="button"
                 aria-label="Save to wishlist"
@@ -237,22 +289,26 @@ export const ProductDetailsPage: React.FC = () => {
                     : 'border-outline-variant text-on-surface hover:border-primary hover:text-primary'
                 }`}
               >
-                <Heart className={`w-5 h-5 ${wished ? 'fill-current' : ''}`} aria-hidden="true" />
+                <Heart
+                  className={`w-5 h-5 ${wished ? 'fill-current' : ''}`}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Transparent Label & Nutrition Facts (Warm White Section) */}
+      {/* Product Overview & Nutrition */}
       <section className="bg-light-surface text-on-light-surface py-14 border-b border-outline-variant">
         <div className="max-w-[1360px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left: Overview, Ingredients, Usage, Allergens */}
+
           <div className="lg:col-span-7 flex flex-col gap-8">
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider mb-2">
                 TRANSPARENT LABEL
               </p>
+
               <h2 className="font-display text-[28px] md:text-[40px] font-extrabold uppercase">
                 PRODUCT OVERVIEW &amp; INGREDIENTS
               </h2>
@@ -263,6 +319,7 @@ export const ProductDetailsPage: React.FC = () => {
                 <h3 className="font-headline text-[22px] font-bold uppercase text-primary mb-2">
                   Ingredients
                 </h3>
+
                 <p className="font-body text-[14px] text-on-surface-variant">
                   {product.ingredients}
                 </p>
@@ -273,14 +330,17 @@ export const ProductDetailsPage: React.FC = () => {
                   <h3 className="font-headline text-[22px] font-bold uppercase text-secondary mb-2">
                     Usage Instructions
                   </h3>
+
                   <p className="font-body text-[12px] leading-[18px] text-on-surface-variant">
                     {product.usage}
                   </p>
                 </div>
+
                 <div className="bg-surface text-on-surface p-5 rounded-md border border-outline-variant">
                   <h3 className="font-headline text-[22px] font-bold uppercase text-tertiary mb-2">
                     Allergen Information
                   </h3>
+
                   <p className="font-body text-[12px] leading-[18px] text-on-surface-variant">
                     {product.allergens}
                   </p>
@@ -289,16 +349,18 @@ export const ProductDetailsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Nutrition Facts Table */}
+          {/* Nutrition Facts */}
           <div className="lg:col-span-5 bg-surface text-on-surface rounded-md border border-outline-variant p-6 flex flex-col gap-4">
             <div className="border-b-2 border-primary pb-3">
               <h3 className="font-display text-[28px] font-extrabold uppercase">
                 Nutrition Facts
               </h3>
+
               <p className="font-mono text-[11px] text-on-surface-variant uppercase">
                 {product.servingSummary}
               </p>
             </div>
+
             <div className="divide-y divide-outline-variant font-body text-[14px]">
               {product.nutritionFacts.map((row) => (
                 <div key={row.label} className="py-2.5 flex justify-between">
@@ -313,6 +375,7 @@ export const ProductDetailsPage: React.FC = () => {
                   >
                     {row.label}
                   </span>
+
                   <span
                     className={`font-mono tabular-nums ${
                       row.accent === 'primary'
@@ -341,10 +404,12 @@ export const ProductDetailsPage: React.FC = () => {
               <p className="font-mono text-[11px] font-semibold text-primary uppercase tracking-wider mb-2">
                 VERIFIED REVIEWS
               </p>
+
               <h2 className="font-display text-[28px] md:text-[40px] font-extrabold uppercase text-on-surface">
                 WHAT LIFTERS SAY
               </h2>
             </div>
+
             <span className="font-mono text-[14px] text-primary tabular-nums">
               {product.rating} ★ Average ({product.reviews})
             </span>
@@ -360,8 +425,12 @@ export const ProductDetailsPage: React.FC = () => {
                   <span className="font-mono text-[11px] font-semibold text-primary tabular-nums">
                     ★★★★★ {rev.rating}
                   </span>
-                  <p className="font-body text-[14px] text-on-surface">&ldquo;{rev.comment}&rdquo;</p>
+
+                  <p className="font-body text-[14px] text-on-surface">
+                    &ldquo;{rev.comment}&rdquo;
+                  </p>
                 </div>
+
                 <p className="font-body text-[12px] text-on-surface-variant border-t border-outline-variant pt-3">
                   {rev.author} • {rev.city}
                 </p>
@@ -378,6 +447,7 @@ export const ProductDetailsPage: React.FC = () => {
             <h2 className="font-display text-[28px] md:text-[40px] font-extrabold uppercase text-on-surface">
               PAIR IT WITH
             </h2>
+
             <button
               type="button"
               onClick={() => navigate('shop', { category: 'all' })}
@@ -386,6 +456,7 @@ export const ProductDetailsPage: React.FC = () => {
               View All
             </button>
           </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-stretch">
             {related.map((rel) => (
               <article
@@ -403,6 +474,7 @@ export const ProductDetailsPage: React.FC = () => {
                     className="w-full aspect-square object-cover"
                   />
                 </button>
+
                 <div className="p-4 flex items-center justify-between gap-3">
                   <div>
                     <button
@@ -412,10 +484,12 @@ export const ProductDetailsPage: React.FC = () => {
                     >
                       {rel.shortName}
                     </button>
+
                     <p className="font-mono text-[11px] text-primary tabular-nums">
                       ₹{rel.price.toLocaleString('en-IN')} • {rel.packSize}
                     </p>
                   </div>
+
                   <button
                     type="button"
                     onClick={() =>

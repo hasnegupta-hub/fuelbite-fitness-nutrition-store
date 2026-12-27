@@ -17,20 +17,19 @@ import {
   CURATED_STACKS,
   IMAGES,
   MACRO_EXPLORER_DATA,
-  PRODUCTS,
 } from '../data/products';
 import { SmartImage } from '../components/SmartImage';
 
 type MacroKey = keyof typeof MACRO_EXPLORER_DATA;
 
 export const HomePage: React.FC = () => {
-  const { navigate, addToCart, toggleWishlist, isWishlisted } = useStore();
+  const { navigate, addToCart, toggleWishlist, isWishlisted ,products,} = useStore();
   const [macroKey, setMacroKey] = useState<MacroKey>('whey');
   const [reviewStartIdx, setReviewStartIdx] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
 
-  const bestsellers = PRODUCTS.slice(0, 4);
+  const bestsellers = products.slice(0, 4);
   const activeMacro = MACRO_EXPLORER_DATA[macroKey];
 
   const visibleReviews = [0, 1, 2].map(

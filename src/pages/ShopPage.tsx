@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Heart, Search, SearchX, SlidersHorizontal } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
 import { ProductCategory } from '../types/fuelbite';
 import { SmartImage } from '../components/SmartImage';
 
@@ -26,6 +25,7 @@ export const ShopPage: React.FC = () => {
     addToCart,
     toggleWishlist,
     isWishlisted,
+    products,
   } = useStore();
 
   const [priceRange, setPriceRange] = useState<PriceRange>('all');
@@ -51,7 +51,7 @@ export const ShopPage: React.FC = () => {
 
   const filteredProducts = useMemo(() => {
     const q = shopSearchQuery.trim().toLowerCase();
-    const list = PRODUCTS.filter((p) => {
+    const list = products.filter((p) => {
       if (
         q &&
         !p.name.toLowerCase().includes(q) &&
@@ -77,7 +77,7 @@ export const ShopPage: React.FC = () => {
     else sorted.sort((a, b) => b.reviews - a.reviews);
 
     return sorted;
-  }, [shopSearchQuery, shopCategoryFilter, priceRange, minProtein, diets, sort]);
+  }, [products,shopSearchQuery, shopCategoryFilter, priceRange, minProtein, diets, sort]);
 
   const badgeToneClass = (tone: 'primary' | 'secondary' | 'tertiary') => {
     if (tone === 'secondary') return 'bg-secondary text-on-secondary';
@@ -299,7 +299,7 @@ export const ShopPage: React.FC = () => {
           <div className="lg:col-span-9 flex flex-col gap-6">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[11px] font-semibold text-on-surface-variant uppercase tabular-nums">
-                Showing {filteredProducts.length} of {PRODUCTS.length} products
+                Showing {filteredProducts.length} of {products.length} products
               </p>
             </div>
 

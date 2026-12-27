@@ -1,36 +1,29 @@
 import { Product } from '../types/fuelbite';
 
 export const IMAGES = {
-  heroLineup:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDSM1S6xqW-rUki_OW9MFT0__CyUOY-s6PQZ_Ma_bFjXK1h2Nx5Y49lZZGevv0xuwJinHVsik7_GuxDHAJ07spzwdHtvyqFpoiMUDRnAAPja7uLBJxKkbNeeCP8vHneAdRD2qRAI-M-N9k9Kj0nhpqfCoiJVkV5LMSajyzKbNVkqA3eZNm-tK4Wbc4pdPbwMOtAVlv2MvrZUCy8yUC5ryutRMFQ3FENb6a9FpdKTjZDH4uEaLuRqrcjNEiNW_Or',
-  catBars:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCkOL6xIJhqXgr00aE-SqMXvnateOGxAN8ShPrSvvnMgMmg5risKAkIXhCrGisw2fb-3W7aNl4G2jUDSqtOBQVbLaLeSDPqyutv2sBwyIjZ-HW-XPLwtAmStKbTnqe-mtvl3JbpJ1VXN89k5XX24SXE1mwTOOnUi7av6zihWhfj5WUA3N9lKj4RQlqXdHavV7HECCEuoD-RD1BdUFYZM55-djt-bQfUJLjoTXxZ42UMSoe6VjZ5zXqJ0QM',
-  catPowders:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAfR9hgD1fyDr7BpabbTd9VZNes4qHRsG16TO_pkYRrSn4bR1m92UmUk_H1r-rXrSyLfFhj2RU4387xOSnrg1EED6ANeFxlkRn-fRuEopOBHwE5sFbvTGfCR837FPt86xcOaAh9cgH3RfbK6oWuimgfYds9O9nb904Z_0tP5H9LASyaNPU-BfTNgAaW6IMMKqLczIxPOO9s2c2LwWDcUqM7Cxt7elkpSkueSS4yGMh-T1pCUV_s7L0fd2XNwRo',
-  catCookies:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAeKcb_qre1UtLf8Zn1BvZabymel8DvQmkzDb3vjj5unUQHue7SSQotZscSaCgGA6L3sCRB60UWiTP47yTautxND79ACdTr0-qiWyzGionc1o00Uj4f8-fCKtnwMFt3wTtrgxnAfC5xa7gCpZ0L0eRhaGOxOi86S9HWNr1JX5lGwtfQSe69PQZrAx5R-ud7WT9sKlhbHLjRtQZ0_ACaRdoT4mKHe4txlqvGjLjiohaKT7nng7qbIgql2bv0G7hy',
-  catCreatine:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBH0XLj9apSoMQ0zXADUTZtpR64KwBJEdC1-oqj1I2adhl1SxDLYfwAsYXmsp8RAFn0b2YSBFBrYdbzGzIBCa18leaBQRCrakqx_Zmc5d7GsUSM_oea6wHzo6w9bI-Rr64VWcp03cVrc3bOhcwTOKvZUHo_wchKj4mU4MEAhCIGlSANWvjyewx3amOxXDHxVaxw8dyv5gNeGhsyEirEWDtJ-3jb156sc9ZET1j8cUN4rL_Vqd96cI0NPIZ4AXfrPec03A',
-  catHydration:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAgkvG85c7O44um-pPXhxIr3bLoegJ-cwYmePqGwxXrG6Ib1gDc92Gighpj_0pxNiOfaV8aZDxrVMCdXeV8URIMEMP2Or5LQtQr9nC9q3uMI0lsh__-amnfnqVO7qm1TeZDYDyqdWJ6sIJ2c74ZPyywyb8XMkpTtOs01M7ptU7pohhkoJAlzBPj78BqBigJvYgV-UkcjJj_QaTE94FfhhVSUOii-3Hjav-3Rz2JIwX9TSGmYzcN',
-  catEssentials:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB7Sh7YhXsw6B0nAz3dMd_qnASEwPahbtk-1luqg3IGaoaLvFl1kuOh_yfMbiMjYM_UYylEVZ-MkrCju6CEoAOGJpjvNJoZ4z3Juj-mtiDzAg0PnHZWOfk-xZ_o0EmvKoP0SkSZbujDmnM_-WWtlzB9333tQT0B7RLRiAl2ejPf6nI0n41vF6w4mZ9p7nrdZUhDmeT6lQhcH83VObPWGjEDpK71L4bhDigAcwNXM6LHwcA213gDGv25Xalj5o-vhaY',
-  chocoBar:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBBM4VaybylcCMM2IaoDt4IXAI0yDXFqqHvD8V4KKXnrhTF_yGUPl7-naVl9yM1omRvk3BERkCjqNVjePlWD7dKKg-zDXJ8AGsI73MjVv9seRAsyRpcR_XbRbx14sQ4xR6FZ65DBWSRXG6ffDQQPHcDfs86FoUWqF5N-WI9tAjG8ev3EpEAPal8hCrW2DuQ2Uk1myiEZkwNfpMHClREPPcKz-RZ1mH7gXwTOg5HT1IcRdLct7FvwhC__CVZ1fsF',
-  pbBrownie:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDvHntG35uVBDDK8fARqkKk3dHLabCSlR1Jrs5VnMSOH4XLTpvm6wRSPOpDiF_sM22X_4DhX34iVov0szEQglTNNeWb2mKifAOpb6cwkhVPn1gKGQ8wb2NXFc1-N0HiSNJZ-8AMRg6hnRMCYL9GvkfvKNflZU4PsCpUHufG4VIHRnrCEWoWeAgIFLeOeX9NDfnJ2aZcfAyheRnlZbKZxy7tKc1DDveYj9yMGRXkPiuMZ9lVzlB3KFhPHfXD1fVwbw',
-  wheyChoc:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDkdCNF7HDaD4ANPmFx1HZxUzvw1Q58Rn6nFqHRNUa-MZ4axjM9yzQg1GUIeIcyfUjARDOnRyvKy4bLg6NeneYOiD47NFaF-7R-vNgBbcofGUFa9k1Hs6RbHRyM_uXcuUh1lCOYg2ycxhu93UKvqk3xJF12BcKfTc7sx4TX-FhPidEU8_wZxSlfz1oDtnDTW8cdTAdpTYbtBrbWxQqGz4ZVuIjl_ulAHMH5_JJ6tpUBo5atoix_56ts60PBnISE',
-  creatine:
-    'https://lh3.googleusercontent.com/aida/ALJJyrANwZQ1pOBMWbJ_pTCnK5SEjY8EMObFqImtW5uzORY5obzt4kaG3cj7-rBFLCTTTfVKMZbSjAguFlfcsVBa6HISvZxDQSH3pHxeN515oiZ5Qw9ZpW7WVZXbPbm0oJu7_TMpHicIY3JXDo9biTGtDLjxE2x-Ove_UaMaahMVShLJ6OdRWqRgOJQzvUoGXYk68UXNuHcHh82goIiH6MPJtarKW-3N5mxIZQIqdtAHkoqy4akLhs_Y6JjpLDmbA48',
-  plantProtein:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAMKyCAjtzrZzTxB_D1DVzFFA5HVRpkEzH7nPRLdwMQLo0iX6LmMbcyn6roFCdyBDWl-CovGfxPoGVaKMq6K2aG5YAIZLoYfX9PZfBZOChN1Ptn5BdGDNiWweIv_YZdH5Shy1K4TktoRDKqKr4BnC3sUB61O77XrMOXDAC6quPOQGfBeUvbV0J23ZlCA2blo9dystjoXxNg86pDb026qbjdeqdxFNMjwfih1Jn4-UYV1_LJ1XDonEPfJsZyHg',
-  proteinChips:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_oyFCAVp49dM0ybmHJ8EsljsUR6OUIMw4cjBeniVd8my5WZJW1N3SNr2RJsCITZNFAVUhokP5nmJiJ7pSzBAu03pZgntKSN-MgnRHbXFNZ_0m3cyqUFNrJzDHVoeIKyuoPsq5EcCav4tyaPdEeFs-V4N1sLNOWCNXsHsJfBxfdN7sgXtFYphLvHMXhKVQcJ2GGkdnClSSNOCIPvbFmcVkXhwcD_wiCyb5H_tptiURJD-ITZHys_4hQTrK',
-  wheyScoopTexture:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAiBuvcs-popywHgBzMzfKRCNRfziyo0Jl3N3-hCXuRbWr-2QXIjWnpPo_YQCDfc4WMBFsayswt0ar_CTm6DTyehPLYptRAzgjUYIy4p5Qu9WGk1ftKIeVpzOvqWyiDgVh0dMlbFdMCngnMvDBmw05LhHnu7BoVsIvMtl5jp-4a1aHcTdNi4r3rnr7azFnFDD1GDQlJDUBIjYUGqcWGtUGf3mpf7fGWk-M7vU7Nu5jAUBki3YbxIhctfhK3j3HQUsSjaodE',
-  brandStory:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCY3uoJERHO6-sYBOTl1YyfmMnbDLQw9u_eprjTxpnAFhQfYZx-G7rEhgOlaTeKwOCaOElbPCu7mq2BOIEwHSjnhgMLI3gQJCN-25XHCgoAz71veoU_PRlkkVZoOrwFdk2vnzBHNxSUjlP5bXbvvmXYHuICsbygs5tkaM8UlKffcXPcHrdX0gjHk5_hc7g-_KUc7ZWOW4ju7t395pZYZiVyfcY3hmJDeE9KNNJmQQk9ooD1C_yRieFq1ldWmLAdhw',
+  heroLineup: '/images/hero.jpg',
+  catBars: '/images/protein-bar.jpg',
+  catPowders: '/images/whey.jpg',
+  catCookies: '/images/brownie.jpg',
+  catCreatine: '/images/creatine.jpg',
+  catHydration: '/images/hydration.jpg',
+  catEssentials: '/images/protein-chips.jpg',
+  chocoBar: '/images/protein-bar.jpg',
+  pbBrownie: '/images/brownie.jpg',
+  wheyChoc: '/images/whey.jpg',
+  creatine: '/images/creatine.jpg',
+  plantProtein: '/images/plant-protein.jpg',
+  proteinChips: '/images/protein-chips.jpg',
+  wheyScoopTexture: '/images/whey.jpg',
+  brandStory: '/images/hero.jpg',
+    productChocoBar: '/images/products/choco-crunch-bar.jpg',
+  productBrownie: '/images/products/peanut-butter-brownie.jpg',
+  productWhey: '/images/products/rich-chocolate-whey.jpg',
+  productCreatine: '/images/products/classic-creatine.jpg',
+  productPlantProtein: '/images/products/plant-protein.jpg',
+  productChips: '/images/products/peri-peri-protein-chips.jpg',
+  productHydration: '/images/products/electrolyte-hydration.jpg',
+  productPeanutButter: '/images/products/crunchy-peanut-butter.jpg',
 };
 
 export interface CategoryTile {
@@ -112,8 +105,8 @@ export const PRODUCTS: Product[] = [
     badge: 'BESTSELLER',
     badgeTone: 'secondary',
     diet: ['Zero Added Sugar'],
-    img: IMAGES.chocoBar,
-    gallery: [IMAGES.chocoBar, IMAGES.catBars, IMAGES.pbBrownie, IMAGES.heroLineup],
+    img: IMAGES.productChocoBar,
+    gallery: [IMAGES.productChocoBar, IMAGES.catBars, IMAGES.pbBrownie, IMAGES.heroLineup],
     newestRank: 3,
     description:
       'Triple-layer crisp cocoa protein bar coated in real dark chocolate. Engineered to satisfy sweet cravings between lectures, meetings, and gym sessions without chalkiness.',
@@ -171,8 +164,8 @@ export const PRODUCTS: Product[] = [
     badge: 'NEW',
     badgeTone: 'primary',
     diet: ['Zero Added Sugar'],
-    img: IMAGES.pbBrownie,
-    gallery: [IMAGES.pbBrownie, IMAGES.catCookies, IMAGES.chocoBar, IMAGES.heroLineup],
+    img: IMAGES.productBrownie,
+    gallery: [IMAGES.productBrownie, IMAGES.catCookies, IMAGES.chocoBar, IMAGES.heroLineup],
     newestRank: 8,
     description:
       'Soft-baked fudge brownie swirled with slow-roasted Indian peanut butter. Warm it for 12 seconds for a molten bakery treat with 16g complete protein.',
@@ -227,9 +220,9 @@ export const PRODUCTS: Product[] = [
     badge: 'BESTSELLER',
     badgeTone: 'secondary',
     diet: ['Zero Added Sugar'],
-    img: IMAGES.wheyChoc,
+    img: IMAGES.productWhey,
     gallery: [
-      IMAGES.wheyChoc,
+      IMAGES.productWhey,
       IMAGES.wheyScoopTexture,
       IMAGES.catPowders,
       IMAGES.heroLineup,
@@ -295,8 +288,8 @@ export const PRODUCTS: Product[] = [
     badge: 'POPULAR',
     badgeTone: 'tertiary',
     diet: ['Vegan', 'Zero Added Sugar'],
-    img: IMAGES.creatine,
-    gallery: [IMAGES.creatine, IMAGES.catCreatine, IMAGES.heroLineup, IMAGES.wheyScoopTexture],
+    img: IMAGES.productCreatine,
+    gallery: [IMAGES.productCreatine, IMAGES.catCreatine, IMAGES.heroLineup, IMAGES.wheyScoopTexture],
     newestRank: 4,
     description:
       '200-mesh ultra-micronised pure creatine monohydrate for explosive strength, faster ATP recovery, and lean training volume. Dissolves clean with zero grit.',
@@ -350,8 +343,8 @@ export const PRODUCTS: Product[] = [
     badge: 'NEW',
     badgeTone: 'primary',
     diet: ['Vegan', 'Zero Added Sugar'],
-    img: IMAGES.plantProtein,
-    gallery: [IMAGES.plantProtein, IMAGES.catPowders, IMAGES.wheyScoopTexture, IMAGES.heroLineup],
+    img: IMAGES.productPlantProtein,
+    gallery: [IMAGES.productPlantProtein, IMAGES.catPowders, IMAGES.wheyScoopTexture, IMAGES.heroLineup],
     newestRank: 7,
     description:
       'Complete amino-profile vegan protein combining yellow pea isolate and brown rice protein with real Arabica coffee notes. Silky texture without earthy bitterness.',
@@ -401,8 +394,8 @@ export const PRODUCTS: Product[] = [
     badge: 'POPULAR',
     badgeTone: 'tertiary',
     diet: ['Vegan'],
-    img: IMAGES.proteinChips,
-    gallery: [IMAGES.proteinChips, IMAGES.catBars, IMAGES.heroLineup, IMAGES.catEssentials],
+    img: IMAGES.productChips,
+    gallery: [IMAGES.productChips, IMAGES.catBars, IMAGES.heroLineup, IMAGES.catEssentials],
     newestRank: 6,
     description:
       'Crispy oven-baked lentil & soy protein crisps dusted with smoky African bird’s eye peri-peri spice. 60% less fat than fried potato chips.',
@@ -451,8 +444,8 @@ export const PRODUCTS: Product[] = [
     badge: 'NEW',
     badgeTone: 'primary',
     diet: ['Vegan', 'Zero Added Sugar'],
-    img: IMAGES.catHydration,
-    gallery: [IMAGES.catHydration, IMAGES.catCreatine, IMAGES.heroLineup, IMAGES.proteinChips],
+    img: IMAGES.productHydration,
+    gallery: [IMAGES.productHydration, IMAGES.catCreatine, IMAGES.heroLineup, IMAGES.proteinChips],
     newestRank: 9,
     description:
       'Rapid cellular hydration formulated for hot Indian training floors and outdoor runs. Balanced sodium, potassium, magnesium, and Vitamin B-complex with zero sugar.',
@@ -501,8 +494,8 @@ export const PRODUCTS: Product[] = [
     badge: 'BESTSELLER',
     badgeTone: 'secondary',
     diet: ['Vegan', 'Zero Added Sugar'],
-    img: IMAGES.catEssentials,
-    gallery: [IMAGES.catEssentials, IMAGES.pbBrownie, IMAGES.chocoBar, IMAGES.heroLineup],
+    img: IMAGES.productPeanutButter,
+    gallery: [IMAGES.productPeanutButter, IMAGES.pbBrownie, IMAGES.chocoBar, IMAGES.heroLineup],
     newestRank: 2,
     description:
       'Small-batch stone-ground Gujarat peanuts fortified with plant protein crisps. Zero palm oil, zero hydrogenated fats, and zero refined sugar.',

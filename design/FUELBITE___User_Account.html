@@ -26,7 +26,7 @@ globalThis.tailwind.config = {
         'primary': '#C7F36B',
         'on-primary': '#141F00',
         'secondary': '#FF713C',
-        'on-secondary': '#390C00',
+       'on-secondary': '#2A1000',
         'tertiary': '#8589FF',
         'on-tertiary': '#06006C',
         'light-surface': '#F5F2E9',
@@ -185,28 +185,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <nav aria-label="Account Sections" class="flex flex-col gap-1.5">
-          <button type="button" onclick="switchTab(&#39;orders&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
-            <span>Orders &amp; Tracking</span>
-          </button>
-          <button type="button" onclick="switchTab(&#39;profile&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
-            <span>Profile</span>
-          </button>
-          <button type="button" onclick="switchTab(&#39;addresses&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
-            <span>Saved Addresses</span>
-          </button>
-          <button type="button" onclick="switchTab(&#39;wishlist&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
-            <span>Wishlist</span>
-          </button>
-          <button type="button" onclick="switchTab(&#39;settings&#39;, this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
-            <span>Account Settings</span>
-          </button>
-        </nav>
+
+<nav aria-label="Account Sections" class="flex flex-col gap-1.5">
+  <button type="button" onclick="switchTab('orders', this)" class="acct-tab text-left px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+    <span>Orders &amp; Tracking</span>
+  </button>
+
+  <button type="button" onclick="switchTab('profile', this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+    <span>Profile</span>
+  </button>
+
+  <button type="button" onclick="switchTab('addresses', this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+    <span>Saved Addresses</span>
+  </button>
+
+  <button type="button" onclick="switchTab('wishlist', this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+    <span>Wishlist</span>
+  </button>
+
+  <button type="button" onclick="switchTab('settings', this)" class="acct-tab text-left px-3.5 py-2.5 rounded text-on-surface hover:bg-surface font-label text-label-md uppercase tracking-wider flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+    <span>Account Settings</span>
+  </button>
+</nav>
+
       </aside>
 
       <!-- RIGHT: Active Panel -->
@@ -354,10 +360,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </div>
       <div class="flex gap-2">
-        <button type="button" onclick="setAuthMode(&#39;login&#39;)" id="btn-mode-login" class="flex-1 py-2 rounded bg-primary text-on-primary font-label text-label-md uppercase">Login</button>
-        <button type="button" onclick="setAuthMode(&#39;signup&#39;)" id="btn-mode-signup" class="flex-1 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase">Sign Up</button>
+      <button type="button" onclick="setAuthMode('signup')" id="btn-mode-signup" class="flex-1 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase">Sign Up</button>
+        <button type="button" onclick="setAuthMode('signup')" id="btn-mode-signup" class="flex-1 py-2 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-md uppercase">Sign Up</button>
       </div>
-      <form onsubmit="event.preventDefault(); document.getElementById(&#39;auth-modal&#39;).classList.add(&#39;hidden&#39;);" class="flex flex-col gap-3">
+      <form onsubmit="event.preventDefault(); document.getElementById('auth-modal').classList.add('hidden');" class="flex flex-col gap-3"></form>
         <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
         <input type="email" required placeholder="Email address" class="w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
         <input type="password" required placeholder="Password" class="w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">

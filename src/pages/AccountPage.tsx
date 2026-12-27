@@ -1,8 +1,23 @@
+
 import React, { useState } from 'react';
-import { BadgeCheck, Heart, MapPin, Settings, Truck, X } from 'lucide-react';
+import {
+  BadgeCheck,
+  Heart,
+  MapPin,
+  Settings,
+  Truck,
+  X,
+  Package,
+  CheckCircle2,
+  Clock,
+  ShoppingBag,
+  CreditCard,
+  User,
+  Mail,
+  Phone,
+} from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS } from '../data/products';
-import { AccountTab } from '../types/fuelbite';
+import { AccountTab, OrderRecord } from '../types/fuelbite';
 import { SmartImage } from '../components/SmartImage';
 
 export const AccountPage: React.FC = () => {
@@ -19,7 +34,12 @@ export const AccountPage: React.FC = () => {
     toggleWishlist,
     addToCart,
     navigate,
-    loginOrSignup,
+    authenticate,
+    authLoading,
+    authError,
+    clearAuthError,
+    logout,
+    products,
   } = useStore();
 
   const [nameInput, setNameInput] = useState(profile.name);
@@ -31,6 +51,7 @@ export const AccountPage: React.FC = () => {
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
   const [authName, setAuthName] = useState('');
   const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
 
   const [showAddAddress, setShowAddAddress] = useState(false);
   const [newLabel, setNewLabel] = useState('GYM / WORK');
@@ -39,96 +60,433 @@ export const AccountPage: React.FC = () => {
   const [newState, setNewState] = useState('Karnataka');
   const [newPin, setNewPin] = useState('');
 
-  const activeOrder = orders[0];
-  const pastOrders = orders.slice(1);
-  const wishlistProducts = PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
 
-  const tabs: Array<{ id: AccountTab; label: string; icon: React.ReactNode }> = [
-    { id: 'orders', label: 'Orders & Tracking', icon: <Truck className="w-[18px] h-[18px]" /> },
-    { id: 'profile', label: 'Profile', icon: <BadgeCheck className="w-[18px] h-[18px]" /> },
-    { id: 'addresses', label: 'Saved Addresses', icon: <MapPin className="w-[18px] h-[18px]" /> },
-    { id: 'wishlist', label: 'Wishlist', icon: <Heart className="w-[18px] h-[18px]" /> },
-    { id: 'settings', label: 'Account Settings', icon: <Settings className="w-[18px] h-[18px]" /> },
+  const selectedOrder =
+    orders.find((order) => order.id === selectedOrderId) ?? orders[0];
+
+  const wishlistProducts = products.filter((p) =>
+    wishlistIds.includes(p.id)
+  );
+
+  const tabs: Array<{
+    id: AccountTab;
+    label: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      id: 'orders',
+      label: 'Orders & Tracking',
+      icon: <Truck className="w-[18px] h-[18px]" />,
+    },
+    {
+      id: 'profile',
+      label: 'Profile',
+      icon: <BadgeCheck className="w-[18px] h-[18px]" />,
+    },
+    {
+      id: 'addresses',
+      label: 'Saved Addresses',
+      icon: <MapPin className="w-[18px] h-[18px]" />,
+    },
+    {
+      id: 'wishlist',
+      label: 'Wishlist',
+      icon: <Heart className="w-[18px] h-[18px]" />,
+    },
+    {
+      id: 'settings',
+      label: 'Account Settings',
+      icon: <Settings className="w-[18px] h-[18px]" />,
+    },
+  ];
+
+  const formatPrice = (amount?: number) =>
+    `₹${(amount ?? 0).toLocaleString('en-IN')}`;
+
+  const getOrderRank = (status: OrderRecord['status']) => {
+    switch (status) {
+      case 'Confirmed':
+        return 1;
+      case 'Packed':
+        return 2;
+      case 'In Transit':
+        return 3;
+      case 'Delivered':
+        return 4;
+      default:
+        return 1;
+    }
+  };
+
+  const orderSteps = [
+    { rank: 1, label: 'ORDER CONFIRMED', description: 'Your order has been received' },
+    { rank: 2, label: 'PACKED', description: 'Your items have been packed' },
+    { rank: 3, label: 'IN TRANSIT', description: 'Your order is on its way' },
+    { rank: 4, label: 'DELIVERED', description: 'Your order has been delivered' },
   ];
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    updateProfile({ name: nameInput, phone: phoneInput, email: emailInput });
+
+    updateProfile({
+      name: nameInput,
+      phone: phoneInput,
+      email: emailInput,
+    });
+
     setProfileSaved(true);
-    setTimeout(() => setProfileSaved(false), 3000);
+    window.setTimeout(() => setProfileSaved(false), 3000);
   };
 
   const handleAddAddress = (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!newStreet.trim() || !newCity.trim()) return;
+
     addAddress({
       label: newLabel.toUpperCase(),
       name: profile.name,
-      street: newStreet,
-      city: newCity,
-      state: newState,
+      street: newStreet.trim(),
+      city: newCity.trim(),
+      state: newState.trim(),
       pinCode: newPin,
       isDefault: false,
     });
+
     setNewStreet('');
     setNewCity('');
     setNewPin('');
     setShowAddAddress(false);
   };
 
-  const handleAuthSubmit = (e: React.FormEvent) => {
+  const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    loginOrSignup(authMode === 'signup' ? authName : profile.name, authEmail);
-    setAuthModalOpen(false);
+    clearAuthError();
+
+    const success = await authenticate(authMode, {
+      name: authMode === 'signup' ? authName.trim() : undefined,
+      email: authEmail.trim(),
+      password: authPassword,
+    });
+
+    if (success) {
+      setNameInput(authMode === 'signup' ? authName.trim() : profile.name);
+      setEmailInput(authEmail.trim());
+      setAuthModalOpen(false);
+      setAuthName('');
+      setAuthEmail('');
+      setAuthPassword('');
+      clearAuthError();
+    }
   };
 
-  const orderSteps = (status: string) => {
-    const rank =
-      status === 'Delivered' ? 4 : status === 'In Transit' ? 3 : status === 'Packed' ? 2 : 1;
-    return [
-      { num: '01. CONFIRMED', sub: activeOrder.date, state: rank >= 1 ? 'done' : 'pending' },
-      {
-        num: '02. PACKED',
-        sub: rank >= 2 ? 'Bengaluru Hub' : 'Preparing',
-        state: rank >= 2 ? 'done' : 'pending',
-      },
-      {
-        num: '03. IN TRANSIT',
-        sub: rank >= 3 ? 'Arriving Tomorrow' : 'Awaiting dispatch',
-        state: rank === 3 ? 'active' : rank > 3 ? 'done' : 'pending',
-      },
-      {
-        num: '04. DELIVERED',
-        sub: rank >= 4 ? 'Completed' : 'Pending',
-        state: rank >= 4 ? 'done' : 'pending',
-      },
-    ];
+  const handleLogout = async () => {
+    const success = await logout();
+
+    if (success) {
+      setAccountTab('orders');
+      setAuthMode('login');
+      setAuthModalOpen(true);
+      setAuthEmail('');
+      setAuthPassword('');
+      clearAuthError();
+    }
+  };
+
+  const closeAuthModal = () => {
+    setAuthModalOpen(false);
+    clearAuthError();
+  };
+
+  const changeAuthMode = (mode: 'login' | 'signup') => {
+    setAuthMode(mode);
+    setAuthPassword('');
+    clearAuthError();
+  };
+
+  const handleReorder = (order: OrderRecord) => {
+    order.items.forEach((item, index) => {
+      addToCart(
+        {
+          id: item.id,
+          name: item.name,
+          variant: item.variant,
+          price: item.price,
+          img: item.img,
+        },
+        item.qty,
+        index === order.items.length - 1
+      );
+    });
+
+    navigate('shop', { category: 'all' });
+  };
+
+  const renderOrderDetails = (order: OrderRecord) => {
+    const rank = getOrderRank(order.status);
+
+    return (
+      <div className="flex flex-col gap-5">
+        {/* Tracking timeline */}
+        <div className="bg-surface-container-low border border-outline-variant rounded-md p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3 mb-5">
+            <div>
+              <p className="font-mono text-[10px] text-primary font-bold uppercase tracking-widest">
+                ORDER TRACKING
+              </p>
+              <h3 className="font-headline text-xl font-bold uppercase text-on-surface mt-1">
+                Delivery Progress
+              </h3>
+            </div>
+            <Truck className="w-7 h-7 text-primary" />
+          </div>
+
+          <div className="flex flex-col gap-0">
+            {orderSteps.map((step, index) => {
+              const completed = rank >= step.rank;
+              const current = rank === step.rank;
+
+              return (
+                <div key={step.rank} className="flex gap-4 min-h-[76px]">
+                  <div className="flex flex-col items-center">
+                    <div
+                      className={`w-9 h-9 rounded-full flex items-center justify-center border ${
+                        completed
+                          ? 'bg-primary border-primary text-on-primary'
+                          : 'border-outline-variant text-on-surface-variant'
+                      }`}
+                    >
+                      {completed ? (
+                        <CheckCircle2 className="w-5 h-5" />
+                      ) : (
+                        <Clock className="w-4 h-4" />
+                      )}
+                    </div>
+
+                    {index !== orderSteps.length - 1 && (
+                      <div
+                        className={`w-[2px] flex-1 min-h-[30px] ${
+                          rank > step.rank
+                            ? 'bg-primary'
+                            : 'bg-outline-variant'
+                        }`}
+                      />
+                    )}
+                  </div>
+
+                  <div className="pb-5">
+                    <p
+                      className={`font-mono text-[11px] font-bold uppercase ${
+                        completed ? 'text-primary' : 'text-on-surface-variant'
+                      }`}
+                    >
+                      {step.label}
+                      {current ? ' • CURRENT STATUS' : ''}
+                    </p>
+                    <p className="font-body text-[12px] text-on-surface-variant mt-1">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="text-[10px] font-mono text-on-surface-variant border-t border-outline-variant pt-3">
+            Tracking reflects the order status currently saved in your account.
+            Live courier tracking is not connected yet.
+          </p>
+        </div>
+
+        {/* Product breakdown */}
+        <div className="bg-surface-container-low border border-outline-variant rounded-md p-5 sm:p-6">
+          <div className="flex items-center gap-2 border-b border-outline-variant pb-3 mb-4">
+            <ShoppingBag className="w-5 h-5 text-primary" />
+            <h3 className="font-headline text-xl font-bold uppercase text-on-surface">
+              Items Ordered
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            {order.items.map((item, index) => (
+              <div
+                key={`${item.id}-${index}`}
+                className="flex items-center gap-3 sm:gap-4"
+              >
+                {item.img ? (
+                  <SmartImage
+                    src={item.img}
+                    alt={item.name}
+                    className="w-16 h-16 rounded object-cover shrink-0"
+                  />
+                ) : (
+                  <div className="w-16 h-16 rounded bg-surface flex items-center justify-center shrink-0">
+                    <Package className="w-6 h-6 text-on-surface-variant" />
+                  </div>
+                )}
+
+                <div className="flex-1 min-w-0">
+                  <p className="font-title text-[14px] font-semibold text-on-surface">
+                    {item.name}
+                  </p>
+                  <p className="font-body text-[11px] text-on-surface-variant mt-1">
+                    {item.variant}
+                  </p>
+                  <p className="font-mono text-[10px] text-on-surface-variant mt-1">
+                    QTY: {item.qty}
+                  </p>
+                </div>
+
+                <p className="font-mono text-[13px] font-semibold text-primary shrink-0">
+                  {formatPrice(item.price * item.qty)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Delivery details */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-surface-container-low border border-outline-variant rounded-md p-5">
+            <div className="flex items-center gap-2 border-b border-outline-variant pb-3 mb-3">
+              <MapPin className="w-5 h-5 text-primary" />
+              <h3 className="font-headline text-[17px] font-bold uppercase text-on-surface">
+                Delivery Address
+              </h3>
+            </div>
+
+            <p className="font-title text-[14px] font-semibold text-on-surface">
+              {order.customerName || 'Customer'}
+            </p>
+
+            <p className="font-body text-[12px] text-on-surface-variant mt-2 leading-6">
+              {order.street || 'Address not available'}
+              <br />
+              {order.city}
+              {order.state ? `, ${order.state}` : ''}
+              {order.pinCode ? ` - ${order.pinCode}` : ''}
+            </p>
+          </div>
+
+          <div className="bg-surface-container-low border border-outline-variant rounded-md p-5">
+            <div className="flex items-center gap-2 border-b border-outline-variant pb-3 mb-3">
+              <User className="w-5 h-5 text-primary" />
+              <h3 className="font-headline text-[17px] font-bold uppercase text-on-surface">
+                Contact Details
+              </h3>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              {order.phone && (
+                <p className="flex items-center gap-2 text-[12px] text-on-surface-variant break-all">
+                  <Phone className="w-4 h-4 text-primary shrink-0" />
+                  {order.phone}
+                </p>
+              )}
+
+              {order.email && (
+                <p className="flex items-center gap-2 text-[12px] text-on-surface-variant break-all">
+                  <Mail className="w-4 h-4 text-primary shrink-0" />
+                  {order.email}
+                </p>
+              )}
+
+              {!order.phone && !order.email && (
+                <p className="text-[12px] text-on-surface-variant">
+                  Contact information is unavailable for this order.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Payment and bill */}
+        <div className="bg-surface-container-low border border-outline-variant rounded-md p-5 sm:p-6">
+          <div className="flex items-center gap-2 border-b border-outline-variant pb-3 mb-4">
+            <CreditCard className="w-5 h-5 text-primary" />
+            <h3 className="font-headline text-xl font-bold uppercase text-on-surface">
+              Payment Summary
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-3 font-mono text-[12px]">
+            <div className="flex justify-between gap-3 text-on-surface-variant">
+              <span>Subtotal</span>
+              <span>{formatPrice(order.subtotal)}</span>
+            </div>
+
+            <div className="flex justify-between gap-3 text-on-surface-variant">
+              <span>Delivery Fee</span>
+              <span>
+                {(order.delivery ?? 0) === 0
+                  ? 'FREE'
+                  : formatPrice(order.delivery)}
+              </span>
+            </div>
+
+            {(order.discount ?? 0) > 0 && (
+              <div className="flex justify-between gap-3 text-primary">
+                <span>
+                  Discount {order.couponCode ? `(${order.couponCode})` : ''}
+                </span>
+                <span>-{formatPrice(order.discount)}</span>
+              </div>
+            )}
+
+            <div className="border-t border-outline-variant pt-3 flex justify-between gap-3 text-on-surface font-bold text-[15px]">
+              <span>Grand Total</span>
+              <span>{formatPrice(order.total)}</span>
+            </div>
+
+            <div className="border-t border-outline-variant pt-3 flex justify-between gap-3 text-on-surface-variant">
+              <span>Payment Method</span>
+              <span className="text-primary uppercase">
+                {order.paymentMethod}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => handleReorder(order)}
+          className="w-full sm:w-fit bg-primary text-on-primary font-label text-[12px] font-bold uppercase px-6 py-3 rounded hover:bg-warm-white hover:text-midnight transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2">
+            <ShoppingBag className="w-4 h-4" />
+            Reorder These Items
+          </span>
+        </button>
+      </div>
+    );
   };
 
   return (
     <main id="top" className="min-h-screen py-10 md:py-12">
       <div className="max-w-[1360px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* LEFT: Account Sidebar */}
+
+        {/* ACCOUNT SIDEBAR */}
         <aside className="lg:col-span-3 bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-6">
-          <div className="flex items-center justify-between gap-3 border-b border-outline-variant pb-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-12 h-12 rounded bg-primary text-on-primary flex items-center justify-center font-display text-[24px] font-extrabold uppercase shrink-0">
-                {profile.initials}
-              </div>
-              <div className="min-w-0">
-                <h1 className="font-title text-[16px] font-semibold text-on-surface truncate">
-                  {profile.name}
-                </h1>
-                <p className="font-mono text-[11px] font-semibold text-primary uppercase">
-                  FUEL CLUB • MEMBER
-                </p>
-              </div>
+          <div className="flex items-center gap-3 min-w-0 border-b border-outline-variant pb-4">
+            <div className="w-12 h-12 rounded bg-primary text-on-primary flex items-center justify-center font-display text-[24px] font-extrabold uppercase shrink-0">
+              {profile.initials}
+            </div>
+
+            <div className="min-w-0">
+              <h1 className="font-title text-[16px] font-semibold text-on-surface truncate">
+                {profile.name}
+              </h1>
+              <p className="font-mono text-[11px] font-semibold text-primary uppercase">
+                FUEL CLUB • MEMBER
+              </p>
             </div>
           </div>
 
           <nav aria-label="Account Sections" className="flex flex-col gap-1.5">
             {tabs.map((tab) => {
               const active = accountTab === tab.id;
+
               return (
                 <button
                   key={tab.id}
@@ -149,123 +507,131 @@ export const AccountPage: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setAuthModalOpen(true)}
+            onClick={() => {
+              clearAuthError();
+              setAuthModalOpen(true);
+            }}
             className="w-full py-2.5 px-3 rounded bg-surface border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-mono text-[11px] font-semibold uppercase transition-colors cursor-pointer"
           >
             Switch Account / Sign Up
           </button>
         </aside>
 
-        {/* RIGHT: Active Panel */}
+        {/* MAIN ACCOUNT PANEL */}
         <div className="lg:col-span-9 flex flex-col gap-6">
-          {/* TAB 1: Orders & Tracking */}
+
+          {/* ORDERS & TRACKING */}
           {accountTab === 'orders' && (
             <section className="flex flex-col gap-6">
-              {activeOrder && (
-                <div className="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-outline-variant pb-4">
-                    <div>
-                      <span className="font-mono text-[11px] font-semibold text-primary uppercase">
-                        ACTIVE ORDER • #{activeOrder.id}
-                      </span>
-                      <h2 className="font-headline text-[28px] font-extrabold uppercase text-on-surface mt-1">
-                        {activeOrder.status} — {activeOrder.city}
-                      </h2>
-                    </div>
-                    <span className="font-mono text-[14px] text-on-surface tabular-nums">
-                      ₹{activeOrder.total.toLocaleString('en-IN')} • {activeOrder.paymentMethod}
-                    </span>
-                  </div>
-
-                  {/* 4-Step Tracking Bar */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    {orderSteps(activeOrder.status).map((step) => (
-                      <div
-                        key={step.num}
-                        className={`p-3 rounded bg-surface border ${
-                          step.state === 'done'
-                            ? 'border-primary'
-                            : step.state === 'active'
-                            ? 'border-secondary'
-                            : 'border-outline-variant'
-                        }`}
-                      >
-                        <p
-                          className={`font-mono text-[11px] font-semibold uppercase ${
-                            step.state === 'done'
-                              ? 'text-primary'
-                              : step.state === 'active'
-                              ? 'text-secondary'
-                              : 'text-on-surface-variant'
-                          }`}
-                        >
-                          {step.num}
-                        </p>
-                        <p
-                          className={`font-body text-[12px] mt-1 ${
-                            step.state === 'pending'
-                              ? 'text-on-surface-variant'
-                              : 'text-on-surface'
-                          }`}
-                        >
-                          {step.sub}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <p className="font-mono text-[11px] font-bold text-primary uppercase tracking-widest">
+                    YOUR FUELBITE ACCOUNT
+                  </p>
+                  <h2 className="font-headline text-[30px] font-extrabold uppercase text-on-surface mt-1">
+                    Orders & Tracking
+                  </h2>
                 </div>
-              )}
+                <p className="font-mono text-[11px] text-on-surface-variant">
+                  {orders.length} ORDER{orders.length === 1 ? '' : 'S'}
+                </p>
+              </div>
 
-              <div className="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
-                <h3 className="font-headline text-[22px] font-bold uppercase text-on-surface">
-                  Past Orders
-                </h3>
-                {pastOrders.map((ord) => (
-                  <div
-                    key={ord.id}
-                    className="bg-surface border border-outline-variant rounded p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              {orders.length === 0 ? (
+                <div className="bg-surface-container-low border border-outline-variant rounded-md p-10 text-center flex flex-col items-center gap-4">
+                  <Package className="w-12 h-12 text-primary" />
+                  <h3 className="font-headline text-xl font-bold uppercase text-on-surface">
+                    No Orders Yet
+                  </h3>
+                  <p className="font-body text-[13px] text-on-surface-variant max-w-sm">
+                    Your next favourite fuel is waiting. Explore the FUELBITE
+                    collection and place your first order.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => navigate('shop', { category: 'all' })}
+                    className="bg-primary text-on-primary font-label text-[12px] font-bold uppercase px-6 py-3 rounded cursor-pointer"
                   >
-                    <div>
-                      <p className="font-mono text-[11px] text-on-surface-variant uppercase">
-                        #{ord.id} • {ord.status} {ord.date}
-                      </p>
-                      <p className="font-title text-[16px] font-semibold text-on-surface mt-1">
-                        {ord.itemsSummary}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-4 shrink-0">
-                      <span className="font-mono text-[14px] text-primary tabular-nums">
-                        ₹{ord.total.toLocaleString('en-IN')}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          ord.items.forEach((it, idx) =>
-                            addToCart(
-                              {
-                                id: it.id,
-                                name: it.name,
-                                variant: it.variant,
-                                price: it.price,
-                                img: it.img,
-                              },
-                              it.qty,
-                              idx === ord.items.length - 1
-                            )
-                          );
-                        }}
-                        className="border border-outline-variant hover:border-primary text-on-surface font-label text-[12px] font-bold uppercase px-4 py-2 rounded transition-colors cursor-pointer"
-                      >
-                        Reorder
-                      </button>
+                    Explore Shop
+                  </button>
+                </div>
+              ) : (
+                <>
+                  {/* Order selector */}
+                  <div className="bg-surface-container-low border border-outline-variant rounded-md p-5">
+                    <h3 className="font-headline text-[18px] font-bold uppercase text-on-surface mb-4">
+                      Your Order History
+                    </h3>
+
+                    <div className="flex flex-col gap-3">
+                      {orders.map((order) => (
+                        <button
+                          key={order.id}
+                          type="button"
+                          onClick={() => setSelectedOrderId(order.id)}
+                          className={`w-full text-left rounded border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                            selectedOrder?.id === order.id
+                              ? 'border-primary bg-primary/5'
+                              : 'border-outline-variant bg-surface hover:border-primary'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="font-mono text-[10px] text-primary font-bold uppercase">
+                              ORDER #{order.id}
+                            </p>
+                            <p className="font-title text-[14px] font-semibold text-on-surface mt-1">
+                              {order.itemsSummary}
+                            </p>
+                            <p className="font-mono text-[10px] text-on-surface-variant mt-1">
+                              {order.date}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <div className="text-left sm:text-right">
+                              <p className="font-mono text-[13px] font-bold text-on-surface">
+                                {formatPrice(order.total)}
+                              </p>
+                              <p className="font-mono text-[10px] uppercase text-primary mt-1">
+                                {order.status}
+                              </p>
+                            </div>
+                            <span className="font-mono text-[10px] uppercase text-primary">
+                              {selectedOrder?.id === order.id ? 'Selected' : 'View'}
+                            </span>
+                          </div>
+                        </button>
+                      ))}
                     </div>
                   </div>
-                ))}
-              </div>
+
+                  {/* Selected order detail */}
+                  {selectedOrder && (
+                    <div>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                          <p className="font-mono text-[10px] text-primary font-bold uppercase tracking-widest">
+                            ORDER DETAILS
+                          </p>
+                          <h3 className="font-headline text-[23px] font-extrabold uppercase text-on-surface">
+                            #{selectedOrder.id}
+                          </h3>
+                        </div>
+
+                        <span className="w-fit px-3 py-1.5 rounded border border-primary text-primary font-mono text-[11px] font-bold uppercase">
+                          {selectedOrder.status}
+                        </span>
+                      </div>
+
+                      {renderOrderDetails(selectedOrder)}
+                    </div>
+                  )}
+                </>
+              )}
             </section>
           )}
 
-          {/* TAB 2: Profile */}
+          {/* PROFILE */}
           {accountTab === 'profile' && (
             <form
               onSubmit={handleSaveProfile}
@@ -274,6 +640,7 @@ export const AccountPage: React.FC = () => {
               <h2 className="font-headline text-[28px] font-extrabold uppercase text-on-surface border-b border-outline-variant pb-3">
                 Profile Details
               </h2>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-[12px] font-bold uppercase text-on-surface-variant">
@@ -287,6 +654,7 @@ export const AccountPage: React.FC = () => {
                     className="bg-surface border border-outline-variant rounded px-4 py-2.5 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
                   />
                 </label>
+
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-[12px] font-bold uppercase text-on-surface-variant">
                     Mobile Number
@@ -299,6 +667,7 @@ export const AccountPage: React.FC = () => {
                     className="bg-surface border border-outline-variant rounded px-4 py-2.5 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
                   />
                 </label>
+
                 <label className="flex flex-col gap-1.5 sm:col-span-2">
                   <span className="font-label text-[12px] font-bold uppercase text-on-surface-variant">
                     Email
@@ -312,6 +681,7 @@ export const AccountPage: React.FC = () => {
                   />
                 </label>
               </div>
+
               <div className="flex items-center gap-4">
                 <button
                   type="submit"
@@ -319,6 +689,7 @@ export const AccountPage: React.FC = () => {
                 >
                   Save Changes
                 </button>
+
                 {profileSaved && (
                   <span className="font-mono text-[11px] font-semibold text-primary uppercase">
                     Profile updated!
@@ -328,7 +699,7 @@ export const AccountPage: React.FC = () => {
             </form>
           )}
 
-          {/* TAB 3: Saved Addresses */}
+          {/* SAVED ADDRESSES */}
           {accountTab === 'addresses' && (
             <section className="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
               <div className="flex items-center justify-between border-b border-outline-variant pb-3">
@@ -401,53 +772,62 @@ export const AccountPage: React.FC = () => {
                 </form>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {addresses.map((addr) => (
-                  <div
-                    key={addr.id}
-                    className={`bg-surface rounded p-4 flex flex-col justify-between gap-3 border ${
-                      addr.isDefault ? 'border-primary' : 'border-outline-variant'
-                    }`}
-                  >
-                    <div className="flex flex-col gap-1.5">
-                      <span
-                        className={`font-mono text-[11px] font-semibold uppercase ${
-                          addr.isDefault ? 'text-primary' : 'text-on-surface-variant'
-                        }`}
-                      >
-                        {addr.isDefault ? 'DEFAULT • ' : ''}
-                        {addr.label}
-                      </span>
-                      <p className="font-title text-[16px] font-semibold text-on-surface">
-                        {addr.name}
-                      </p>
-                      <p className="font-body text-[12px] text-on-surface-variant">
-                        {addr.street}, {addr.city}, {addr.state} — {addr.pinCode}
-                      </p>
+              {addresses.length === 0 ? (
+                <p className="text-center py-8 text-[13px] text-on-surface-variant">
+                  You haven't saved any addresses yet.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {addresses.map((addr) => (
+                    <div
+                      key={addr.id}
+                      className={`bg-surface rounded p-4 flex flex-col justify-between gap-3 border ${
+                        addr.isDefault ? 'border-primary' : 'border-outline-variant'
+                      }`}
+                    >
+                      <div className="flex flex-col gap-1.5">
+                        <span
+                          className={`font-mono text-[11px] font-semibold uppercase ${
+                            addr.isDefault ? 'text-primary' : 'text-on-surface-variant'
+                          }`}
+                        >
+                          {addr.isDefault ? 'DEFAULT • ' : ''}
+                          {addr.label}
+                        </span>
+                        <p className="font-title text-[16px] font-semibold text-on-surface">
+                          {addr.name}
+                        </p>
+                        <p className="font-body text-[12px] text-on-surface-variant">
+                          {addr.street}, {addr.city}, {addr.state} — {addr.pinCode}
+                        </p>
+                      </div>
+
+                      {!addr.isDefault && (
+                        <button
+                          type="button"
+                          onClick={() => setDefaultAddress(addr.id)}
+                          className="text-left font-mono text-[11px] text-primary uppercase hover:underline cursor-pointer"
+                        >
+                          Set as Default
+                        </button>
+                      )}
                     </div>
-                    {!addr.isDefault && (
-                      <button
-                        type="button"
-                        onClick={() => setDefaultAddress(addr.id)}
-                        className="text-left font-mono text-[11px] text-primary uppercase hover:underline cursor-pointer"
-                      >
-                        Set as Default
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </section>
           )}
 
-          {/* TAB 4: Wishlist */}
+          {/* WISHLIST */}
           {accountTab === 'wishlist' && (
             <section className="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
               <h2 className="font-headline text-[28px] font-extrabold uppercase text-on-surface border-b border-outline-variant pb-3">
                 Saved Wishlist
               </h2>
+
               {wishlistProducts.length === 0 ? (
                 <div className="py-8 text-center flex flex-col items-center gap-3">
+                  <Heart className="w-9 h-9 text-primary" />
                   <p className="font-body text-[14px] text-on-surface-variant">
                     No saved favourites yet.
                   </p>
@@ -481,7 +861,7 @@ export const AccountPage: React.FC = () => {
                             {p.shortName}
                           </button>
                           <p className="font-mono text-[11px] text-primary tabular-nums">
-                            ₹{p.price.toLocaleString('en-IN')} • {p.packSize}
+                            {formatPrice(p.price)} • {p.packSize}
                           </p>
                           <button
                             type="button"
@@ -492,6 +872,7 @@ export const AccountPage: React.FC = () => {
                           </button>
                         </div>
                       </div>
+
                       <button
                         type="button"
                         onClick={() =>
@@ -514,12 +895,13 @@ export const AccountPage: React.FC = () => {
             </section>
           )}
 
-          {/* TAB 5: Settings */}
+          {/* SETTINGS */}
           {accountTab === 'settings' && (
             <section className="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
               <h2 className="font-headline text-[28px] font-extrabold uppercase text-on-surface border-b border-outline-variant pb-3">
                 Account Settings
               </h2>
+
               <label className="flex items-center justify-between p-3 bg-surface border border-outline-variant rounded cursor-pointer">
                 <span className="font-body text-[14px] text-on-surface">
                   WhatsApp Order &amp; Drop Alerts
@@ -527,10 +909,13 @@ export const AccountPage: React.FC = () => {
                 <input
                   type="checkbox"
                   checked={profile.whatsappAlerts}
-                  onChange={(e) => updateProfile({ whatsappAlerts: e.target.checked })}
+                  onChange={(e) =>
+                    updateProfile({ whatsappAlerts: e.target.checked })
+                  }
                   className="rounded-sm bg-surface border-outline-variant text-primary focus:ring-primary accent-[#C7F36B]"
                 />
               </label>
+
               <label className="flex items-center justify-between p-3 bg-surface border border-outline-variant rounded cursor-pointer">
                 <span className="font-body text-[14px] text-on-surface">
                   Monthly Stack Restock Reminders
@@ -538,16 +923,34 @@ export const AccountPage: React.FC = () => {
                 <input
                   type="checkbox"
                   checked={profile.restockReminders}
-                  onChange={(e) => updateProfile({ restockReminders: e.target.checked })}
-                  className="rounded-sm bg-surface border-outline-variant text-primary focus:ring-primary accent-[#C7F36B]"
+                  onChange={(e) =>
+                    updateProfile({ restockReminders: e.target.checked })
+                  }
+                  className="rounded-sm bg-surface border border-outline-variant text-primary focus:ring-primary accent-[#C7F36B]"
                 />
               </label>
+
+              <div className="border-t border-outline-variant pt-4 mt-2">
+                <h3 className="font-title text-[15px] font-semibold text-on-surface mb-2">
+                  Sign out of your account
+                </h3>
+                <p className="font-body text-[12px] text-on-surface-variant mb-4">
+                  You can sign back in anytime using your registered email and password.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full bg-red-500/10 border border-red-500/30 text-red-400 font-label text-[12px] font-bold uppercase py-3 rounded hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
+                >
+                  Log Out
+                </button>
+              </div>
             </section>
           )}
         </div>
       </div>
 
-      {/* Login / Sign Up Modal */}
+      {/* LOGIN / SIGN UP MODAL */}
       {authModalOpen && (
         <div
           role="dialog"
@@ -555,7 +958,7 @@ export const AccountPage: React.FC = () => {
           aria-label="Account authentication"
           className="fixed inset-0 z-50 bg-surface/90 flex items-center justify-center p-4"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setAuthModalOpen(false);
+            if (e.target === e.currentTarget) closeAuthModal();
           }}
         >
           <div className="w-full max-w-md bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-5">
@@ -566,7 +969,7 @@ export const AccountPage: React.FC = () => {
               <button
                 type="button"
                 aria-label="Close modal"
-                onClick={() => setAuthModalOpen(false)}
+                onClick={closeAuthModal}
                 className="text-on-surface-variant hover:text-on-surface cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -576,7 +979,7 @@ export const AccountPage: React.FC = () => {
             <div className="flex gap-2">
               <button
                 type="button"
-                onClick={() => setAuthMode('login')}
+                onClick={() => changeAuthMode('login')}
                 className={`flex-1 py-2 rounded font-label text-[12px] font-bold uppercase cursor-pointer ${
                   authMode === 'login'
                     ? 'bg-primary text-on-primary'
@@ -587,7 +990,7 @@ export const AccountPage: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setAuthMode('signup')}
+                onClick={() => changeAuthMode('signup')}
                 className={`flex-1 py-2 rounded font-label text-[12px] font-bold uppercase cursor-pointer ${
                   authMode === 'signup'
                     ? 'bg-primary text-on-primary'
@@ -602,32 +1005,57 @@ export const AccountPage: React.FC = () => {
               {authMode === 'signup' && (
                 <input
                   type="text"
+                  name="name"
                   required
+                  minLength={2}
+                  maxLength={80}
                   value={authName}
                   onChange={(e) => setAuthName(e.target.value)}
                   placeholder="Full Name"
+                  autoComplete="name"
                   className="w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
                 />
               )}
+
               <input
                 type="email"
+                name="email"
                 required
                 value={authEmail}
                 onChange={(e) => setAuthEmail(e.target.value)}
                 placeholder="Email address"
+                autoComplete="email"
                 className="w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
               />
+
               <input
                 type="password"
+                name="password"
                 required
+                minLength={authMode === 'signup' ? 8 : undefined}
+                value={authPassword}
+                onChange={(e) => setAuthPassword(e.target.value)}
                 placeholder="Password"
+                autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'}
                 className="w-full bg-surface border border-outline-variant rounded px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
               />
+
+              {authError && (
+                <p role="alert" className="text-error text-[12px] font-medium">
+                  {authError}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="w-full bg-primary text-on-primary font-label text-[14px] font-bold uppercase py-3 rounded mt-1 hover:bg-warm-white hover:text-midnight transition-colors cursor-pointer"
+                disabled={authLoading}
+                className="w-full bg-primary text-on-primary font-label text-[14px] font-bold uppercase py-3 rounded mt-1 hover:bg-warm-white hover:text-midnight transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {authMode === 'signup' ? 'Create Account' : 'Sign In'}
+                {authLoading
+                  ? 'Please Wait...'
+                  : authMode === 'signup'
+                    ? 'Create Account'
+                    : 'Sign In'}
               </button>
             </form>
           </div>
